@@ -1,0 +1,20 @@
+{
+  "name": "laws-of-thought-study-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Bible-App-style reading plan, multi-resource study suite, Boolean Algebra Lab, and grounded AI agent for George Boole's An Investigation of the Laws of Thought (1854)",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "parse": "python scripts/parse_book.py",
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env --env-file-if-exists=../.env server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env --env-file-if-exists=../.env --watch server/index.js",
+    "build:exe": "node scripts/build_exe.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
+  }
+}

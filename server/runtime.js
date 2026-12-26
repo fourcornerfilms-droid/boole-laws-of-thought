@@ -1,0 +1,91 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import sea from 'node:sea';
+import { fileURLToPath } from 'node:url';
+
+export const IS_SEA = typeof sea?.isSea === 'function' && sea.isSea();
+
+export function getRootDir() {
+  if (IS_SEA) return path.dirname(process.execPath);
+  if (typeof __dirname !== 'undefined') return path.resolve(__dirname, '..');
+  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+}
+
+export function getDataDir() {
+  if (IS_SEA) {
+    const base = process.env.LOCALAPPDATA || process.env.APPDATA || os.homedir();
+    const dir = path.join(base, 'BooleStudy');
+    fs.mkdirSync(dir, { recursive: true });
+    return dir;
+  }
+  return path.join(getRootDir(), 'data');
+}
+
+export function loadEnvFiles() {
+  const roots = IS_SEA
+    ? [
+        path.dirname(process.execPath),
+        path.resolve(path.dirname(process.execPath), '..'),
+        path.resolve(path.dirname(process.execPath), '..', '..'),
+        getDataDir(),
+      ]
+    : [getRootDir(), path.resolve(getRootDir(), '..')];
+
+  for (const dir of roots) {
+    const envPath = path.join(dir, '.env');
+    if (!fs.existsSync(envPath)) continue;
+    try {
+      const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line || line.startsWith('#')) continue;
+        const eq = line.indexOf('=');
+        if (eq <= 0) continue;
+        const key = line.slice(0, eq).trim();
+        let val = line.slice(eq + 1).trim();
+        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+          val = val.slice(1, -1);
+        }
+        if (key && !(key in process.env)) {
+          process.env[key] = val;
+        }
+      }
+    } catch {
+      // Ignore unreadable .env files
+    }
+  }
+}
+
+export function ensureDbPath() {
+  if (process.env.DB_PATH) return process.env.DB_PATH;
+  if (!IS_SEA) return path.join(getRootDir(), 'data', 'boole.db');
+
+  const target = path.join(getDataDir(), 'boole.db');
+  if (!fs.existsSync(target)) {
+    const raw = sea.getRawAsset('data/boole.db');
+    fs.writeFileSync(target, Buffer.from(raw));
+  }
+  return target;
+}
+
+export function readTextAsset(assetKey) {
+  if (IS_SEA) {
+    return sea.getAsset(assetKey, 'utf8');
+  }
+  return fs.readFileSync(path.join(getRootDir(), assetKey), 'utf8');
+}
+
+export function readBinaryAsset(assetKey) {
+  if (IS_SEA) {
+    try {
+      const raw = sea.getRawAsset(assetKey);
+      return Buffer.from(raw);
+    } catch {
+      return null;
+    }
+  }
+  const full = path.join(getRootDir(), assetKey);
+  if (!fs.existsSync(full) || fs.statSync(full).isDirectory()) return null;
+  return fs.readFileSync(full);
+}

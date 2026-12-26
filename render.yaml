@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: boole-laws-of-thought
+    runtime: docker
+    plan: free
+    healthCheckPath: /v1/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CHAT_MODEL
+        value: gemini-2.5-flash
+      - key: ASK_RATE_LIMIT_PER_MIN
+        value: "10"
+      - key: ASK_DAILY_LIMIT_PER_IP
+        value: "60"

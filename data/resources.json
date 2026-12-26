@@ -1,0 +1,313 @@
+{
+  "concordance": [
+    {
+      "term": "Law of Duality (Index Law)",
+      "category": "Core Law",
+      "symbol": "$x^2 = x \\;\\text{ or }\\; x(1-x) = 0$",
+      "definition": "The distinguishing law of logical symbols: selecting a class twice yields the same class. Equivalently, nothing can both belong and not belong to a class—Aristotle's Principle of Contradiction expressed as a quadratic equation.",
+      "refs": ["Ch. II §9", "Ch. II §15", "Ch. III §15", "Ch. III §16", "Ch. XII §7"]
+    },
+    {
+      "term": "Universe of Discourse",
+      "category": "Core Concept",
+      "symbol": "$1$",
+      "definition": "The assumed or expressed field within which all objects of a discourse are confined (either the actual Universe of all beings, or a restricted domain). Symbolized by 1 in primary propositions and eternity/all time in secondary propositions.",
+      "refs": ["Ch. III §4", "Ch. III §5", "Ch. III §13", "Ch. XI §8"]
+    },
+    {
+      "term": "Nothing (Empty Class)",
+      "category": "Core Concept",
+      "symbol": "$0$",
+      "definition": "The lower limit of class extension comprising 'no beings' (in primary propositions) or 'no time / never' (in secondary propositions), satisfying 0·y = 0.",
+      "refs": ["Ch. II §6", "Ch. III §13", "Ch. XI §8"]
+    },
+    {
+      "term": "Contrary / Supplementary Class",
+      "category": "Operation",
+      "symbol": "$1 - x$",
+      "definition": "All objects within the Universe of Discourse that are NOT comprehended in class x ('not-x'). In secondary propositions, the portion of time during which proposition X is false.",
+      "refs": ["Ch. III §14", "Ch. IV §5", "Ch. XI §10"]
+    },
+    {
+      "term": "Sign (Arbitrary Mark)",
+      "category": "Foundation",
+      "symbol": "$x, y, z, +, -, \\times, =$",
+      "definition": "An arbitrary written mark having a fixed interpretation within a discourse and susceptible of combination with other signs under fixed laws dependent upon their interpretation.",
+      "refs": ["Ch. II §2", "Ch. II §3", "Ch. II §4"]
+    },
+    {
+      "term": "Primary vs. Secondary Propositions",
+      "category": "Classification",
+      "symbol": "$X = vY$",
+      "definition": "Primary (concrete) propositions assert relations among things or classes ('All men are mortal'). Secondary (abstract) propositions assert relations among propositions considered as true or false ('If X is true, Y is true').",
+      "refs": ["Ch. I §7", "Ch. IV §1", "Ch. IV §2", "Ch. XI §1", "Ch. XI §2"]
+    },
+    {
+      "term": "Indefinite Class Symbol",
+      "category": "Notation",
+      "symbol": "$v \\;\\text{ or }\\; \\frac{0}{0}$",
+      "definition": "A symbol representing an indefinite selection ('some', or 'some, none, or all') of a class, used to express particular predicates like 'All men are mortal' as y = vx, and emerging automatically as the coefficient 0/0 in development.",
+      "refs": ["Ch. IV §11", "Ch. IV §13", "Ch. VI §10", "Ch. XI §12"]
+    },
+    {
+      "term": "Development (Expansion)",
+      "category": "Method",
+      "symbol": "$f(x) = f(1)x + f(0)(1-x)$",
+      "definition": "Boole's general theorem expanding any logical function into a linear combination of mutually exclusive constituents, whose coefficients are found by substituting 1 and 0 for the symbols.",
+      "refs": ["Ch. V §9", "Ch. V §10", "Ch. V §11", "Ch. V §12"]
+    },
+    {
+      "term": "Constituents",
+      "category": "Method",
+      "symbol": "$xy,\\; x(1-y),\\; (1-x)y,\\; (1-x)(1-y)$",
+      "definition": "The atomic, mutually exclusive divisions of the universe formed by affirming or denying each symbol in every possible way. Every constituent satisfies t(1−t)=0, distinct constituents multiply to 0, and their sum equals 1.",
+      "refs": ["Ch. V §11", "Ch. V §14", "Ch. V §15", "Ch. VI §2", "Ch. VI §3"]
+    },
+    {
+      "term": "Canons of Interpretation",
+      "category": "Method",
+      "symbol": "$w = A + 0B + \\frac{0}{0}C + \\frac{1}{0}D$",
+      "definition": "The four universal rules for reading a developed solution: coefficient 1 takes all of the class, 0 takes none, 0/0 takes an indefinite portion (v), and 1/0 (or any other number) equates that constituent independently to 0 (D = 0).",
+      "refs": ["Ch. VI §10", "Ch. VI §11", "Ch. VI §12"]
+    },
+    {
+      "term": "Condition of Interpretability",
+      "category": "Theorem",
+      "symbol": "$V(1 - V) = 0$",
+      "definition": "A logical function V is independently interpretable as a class without presupposing hidden relations among its terms if and only if it satisfies the law of duality V(1 − V) = 0.",
+      "refs": ["Ch. VI §13", "Ch. X §3"]
+    },
+    {
+      "term": "Elimination",
+      "category": "Method",
+      "symbol": "$f(1)f(0) = 0$",
+      "definition": "Removing any middle term x from a logical equation f(x) = 0 by setting x = 1 and x = 0 and multiplying the results. Unlike ordinary algebra, any number of symbols may be eliminated from any number of equations.",
+      "refs": ["Ch. I §8", "Ch. VII §2", "Ch. VII §5", "Ch. VII §8", "Ch. VII §18"]
+    },
+    {
+      "term": "Reduction of Systems",
+      "category": "Method",
+      "symbol": "$V_1^2 + V_2^2 + \\cdots = 0$",
+      "definition": "Combining multiple logical equations V₁=0, V₂=0,... into a single equivalent equation—either by arbitrary constant multipliers (V₁ + cV₂ = 0) or by squaring and adding so all constituent coefficients are positive.",
+      "refs": ["Ch. VIII §2", "Ch. VIII §4", "Ch. VIII §5", "Ch. VIII §8"]
+    },
+    {
+      "term": "Independent Propositions",
+      "category": "Theory",
+      "symbol": "$V_1 V_2 = 0$",
+      "definition": "A system of propositions is independent when no conclusion deducible from one portion is already deducible from another—i.e., their reduced equations share no common constituents.",
+      "refs": ["Ch. VIII §13", "Ch. X §5", "Ch. X §9"]
+    },
+    {
+      "term": "Syllogism & Conversion",
+      "category": "Aristotelian Logic",
+      "symbol": "$vx = v'y,\\; wz = w'y$",
+      "definition": "Classical Aristotelian inference forms shown by Boole to be special, non-fundamental cases of algebraic elimination and solution from two-premise systems.",
+      "refs": ["Ch. I §9", "Ch. XV §2", "Ch. XV §4", "Ch. XV §5", "Ch. XV §9"]
+    },
+    {
+      "term": "General Method in Probabilities",
+      "category": "Probability",
+      "symbol": "$\\frac{V_s}{p} = \\frac{V_t}{q} = \\frac{A + cC}{u} = V$",
+      "definition": "Boole's bridge from Logic to Probability: develop the target event w logically in terms of data events s, t, then transition to quantitative algebra to solve for u = Prob. w.",
+      "refs": ["Ch. I §15", "Ch. XVII §14", "Ch. XVII §17", "Ch. XVIII §2"]
+    },
+    {
+      "term": "Statistical Conditions (Boole-Fréchet Bounds)",
+      "category": "Probability",
+      "symbol": "$\\text{Inf. lim. Prob. } D \\le 0$",
+      "definition": "Inequality constraints that numerical probability data must satisfy in order to correspond to a possible experience, and which isolate the unique valid root of Boole's algebraic equations.",
+      "refs": ["Ch. I §16", "Ch. XIX §1", "Ch. XIX §4", "Ch. XIX §10", "Ch. XIX §11"]
+    },
+    {
+      "term": "Probability of Judgments",
+      "category": "Applied Probability",
+      "symbol": "$X = kx^n + (1-k)(1-x)^n$",
+      "definition": "Analysis of jury and assembly voting records (Condorcet, Laplace, Poisson). Boole proves raw voting tallies alone yield a completely indeterminate result without supplementary hypotheses on independence.",
+      "refs": ["Ch. I §17", "Ch. XXI §3", "Ch. XXI §6", "Ch. XXI §10"]
+    },
+    {
+      "term": "Constitution of the Intellect & Error",
+      "category": "Philosophy",
+      "symbol": "Law vs. Necessity",
+      "definition": "Boole's concluding insight: unlike inorganic physical laws which cannot be violated, the mathematical laws of thought govern right reasoning and admit of violation (error), pointing to human freedom and moral law.",
+      "refs": ["Ch. XXII §1", "Ch. XXII §6", "Ch. XXII §7", "Ch. XXII §9", "Ch. XXII §11"]
+    }
+  ],
+  "theorems": [
+    {
+      "id": "commutativity",
+      "title": "Commutative Law of Selection",
+      "formula": "xy = yx",
+      "meaning": "The order in which two descriptive attributes are applied to a class is indifferent ('white sheep' = 'sheep that are white').",
+      "ref": "Ch. II §7",
+      "part": "Symbolic Logic"
+    },
+    {
+      "id": "duality",
+      "title": "Fundamental Law of Duality",
+      "formula": "x^2 = x \\quad\\Longleftrightarrow\\quad x(1 - x) = 0",
+      "meaning": "Repeating a mental selection leaves the class unchanged; equivalently, nothing can both possess and lack quality x (Principle of Contradiction).",
+      "ref": "Ch. II §9",
+      "part": "Symbolic Logic"
+    },
+    {
+      "id": "distributivity",
+      "title": "Distributive Laws",
+      "formula": "z(x + y) = zx + zy, \\qquad z(x - y) = zx - zy",
+      "meaning": "Applying a quality z to an aggregated or excepted collection equals applying z to each part separately.",
+      "ref": "Ch. II §11",
+      "part": "Symbolic Logic"
+    },
+    {
+      "id": "contrary",
+      "title": "Contrary Class Representation",
+      "formula": "\\bar{x} = 1 - x",
+      "meaning": "Excluding class x from the Universe 1 yields the supplementary class 'not-x'.",
+      "ref": "Ch. III §14",
+      "part": "Symbolic Logic"
+    },
+    {
+      "id": "primary-types",
+      "title": "Three Types of Primary Propositions",
+      "formula": "X = vY \\;\\;(\\text{All } X \\text{ are } Y), \\qquad X = Y \\;\\;(\\text{Definition}), \\qquad vX = vY \\;\\;(\\text{Some } X \\text{ are } Y)",
+      "meaning": "Every categorical proposition reduces to one of these three symbolic equations.",
+      "ref": "Ch. IV §15",
+      "part": "Symbolic Logic"
+    },
+    {
+      "id": "expansion-1",
+      "title": "Boole's Expansion Theorem (1 Variable)",
+      "formula": "f(x) = f(1)\\,x + f(0)\\,(1 - x)",
+      "meaning": "Any function of a logical symbol x expands linearly over the constituents x and 1 − x.",
+      "ref": "Ch. V §10",
+      "part": "Expansion & Interpretation"
+    },
+    {
+      "id": "expansion-2",
+      "title": "Boole's Expansion Theorem (2 Variables)",
+      "formula": "f(x,y) = f(1,1)xy + f(1,0)x(1-y) + f(0,1)(1-x)y + f(0,0)(1-x)(1-y)",
+      "meaning": "General expansion into 2^n mutually exclusive constituents for any number of logical symbols.",
+      "ref": "Ch. V §10",
+      "part": "Expansion & Interpretation"
+    },
+    {
+      "id": "solution-form",
+      "title": "General Solution of a Logical Equation",
+      "formula": "Ew + E'(1-w) = 0 \\;\\implies\\; w = \\frac{E'}{E' - E} = A + 0B + \\frac{0}{0}C + \\frac{1}{0}D",
+      "meaning": "Resolves into w = A + vC (direct description of w) and D = 0 (independent relations among the remaining terms).",
+      "ref": "Ch. VI §9",
+      "part": "Expansion & Interpretation"
+    },
+    {
+      "id": "elimination",
+      "title": "Boole's Elimination Theorem",
+      "formula": "f(x) = 0 \\;\\implies\\; f(1)\\,f(0) = 0",
+      "meaning": "Eliminates symbol x from any logical equation by multiplying the evaluations at x = 1 and x = 0.",
+      "ref": "Ch. VII §5",
+      "part": "Elimination & Reduction"
+    },
+    {
+      "id": "reduction",
+      "title": "Sum-of-Squares Reduction",
+      "formula": "V_1 = 0,\\; V_2 = 0,\\; \\dots \\;\\Longleftrightarrow\\; V_1^2 + V_2^2 + \\cdots = 0",
+      "meaning": "Combines any system of logical equations into a single equivalent equation with non-negative constituent coefficients.",
+      "ref": "Ch. VIII §5",
+      "part": "Elimination & Reduction"
+    },
+    {
+      "id": "prob-general",
+      "title": "General Method in Probabilities",
+      "formula": "\\frac{V_s}{p} = \\frac{V_t}{q} = \\cdots = \\frac{A + cC}{u} = V, \\qquad V = A + B + C",
+      "meaning": "Transforms the developed logical relation between target event w and data events s, t into an algebraic system for u = Prob. w.",
+      "ref": "Ch. XVII §17",
+      "part": "Probabilities"
+    },
+    {
+      "id": "boole-frechet",
+      "title": "Statistical Bounds for Conjunction",
+      "formula": "\\max(0,\\; p + q - 1) \\le \\text{Prob.}(xy) \\le \\min(p, q)",
+      "meaning": "Major and minor numerical limits of a conjunction of two events given only their individual probabilities.",
+      "ref": "Ch. XIX §4",
+      "part": "Probabilities"
+    },
+    {
+      "id": "bayes-boole",
+      "title": "Indefinite Posterior of a Hypothesis",
+      "formula": "P = \\frac{ap}{ap + c(1 - a)}",
+      "meaning": "Posterior probability of hypothesis x given observed phenomenon y (with P(y|x)=p), showing dependence on arbitrary constants a = P(x) and c = P(y|not x).",
+      "ref": "Ch. XX §21",
+      "part": "Probabilities"
+    }
+  ],
+  "external_resources": [
+    {
+      "title": "Project Gutenberg EBook #15114 (Source Edition)",
+      "type": "Primary Text",
+      "url": "https://www.gutenberg.org/ebooks/15114",
+      "description": "The public-domain Project Gutenberg edition of George Boole's 1854 treatise, from which this app's complete text and LaTeX equations are built."
+    },
+    {
+      "title": "Stanford Encyclopedia of Philosophy: George Boole",
+      "type": "Scholarly Commentary",
+      "url": "https://plato.stanford.edu/entries/boole/",
+      "description": "In-depth philosophical and mathematical analysis of Boole's algebra of logic, his 1847 and 1854 treatises, and modern interpretations of his work."
+    },
+    {
+      "title": "MacTutor History of Mathematics: George Boole",
+      "type": "Biography",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Boole/",
+      "description": "Biography of George Boole (1815–1864), Professor of Mathematics at Queen's College, Cork, and founder of Boolean algebra."
+    },
+    {
+      "title": "Stanford Encyclopedia: The Algebra of Logic Tradition",
+      "type": "Historical Context",
+      "url": "https://plato.stanford.edu/entries/algebra-logic-tradition/",
+      "description": "Traces the lineage from Boole through De Morgan, Jevons, Peirce, and Schröder to modern digital logic and computer science."
+    },
+    {
+      "title": "Boole's 1847 Mathematical Analysis of Logic",
+      "type": "Companion Work",
+      "url": "https://www.gutenberg.org/ebooks/36884",
+      "description": "Boole's earlier 1847 pamphlet mentioned in the Preface, where he first conceived the algebraic approach to Aristotelian syllogisms."
+    },
+    {
+      "title": "Aristotle's Organon & Prior Analytics",
+      "type": "Referenced Classic",
+      "url": "https://plato.stanford.edu/entries/aristotle-logic/",
+      "description": "Background on the classical syllogistic system that Boole analyzes and generalizes in Chapters I, IX, and XV."
+    },
+    {
+      "title": "Spinoza's Ethics (Stanford Encyclopedia)",
+      "type": "Referenced Classic",
+      "url": "https://plato.stanford.edu/entries/spinoza/",
+      "description": "Context for Chapter XIII, where Boole symbolically evaluates the definitions, axioms, and propositions of Spinoza's Ethica."
+    },
+    {
+      "title": "Claude Shannon's 1937 Master's Thesis (Legacy)",
+      "type": "Modern Legacy",
+      "url": "https://dspace.mit.edu/handle/1721.1/11173",
+      "description": "'A Symbolic Analysis of Relay and Switching Circuits' — how Shannon applied Boole's Laws of Thought to invent digital circuit design."
+    }
+  ],
+  "historical_timeline": [
+    {"year": "350 BCE", "figure": "Aristotle", "event": "Writes the Organon & Prior Analytics, founding formal syllogistic logic (analyzed in Ch. XV)."},
+    {"year": "1654", "figure": "Blaise Pascal & Pierre de Fermat", "event": "Correspondence on Chevalier de Méré's problem launches mathematical Probability Theory (Ch. XVI §1)."},
+    {"year": "1677", "figure": "Baruch Spinoza", "event": "Posthumous publication of Ethica Ordine Geometrico Demonstrata (analyzed in Ch. XIII)."},
+    {"year": "1705", "figure": "Dr. Samuel Clarke", "event": "Publishes A Demonstration of the Being and Attributes of God (analyzed in Ch. XIII & XIV)."},
+    {"year": "1812", "figure": "Pierre-Simon Laplace", "event": "Publishes Théorie Analytique des Probabilités, a major touchstone throughout Ch. XVI–XXI."},
+    {"year": "1837", "figure": "Siméon Denis Poisson", "event": "Recherches sur la Probabilité des Jugements analyzes French criminal jury data (Ch. XXI)."},
+    {"year": "1847", "figure": "George Boole & Augustus De Morgan", "event": "On the same day, Boole publishes Mathematical Analysis of Logic and De Morgan publishes Formal Logic."},
+    {"year": "1854", "figure": "George Boole (Cork)", "event": "Publishes An Investigation of the Laws of Thought (Preface dated Nov. 30, 1853), unifying Logic and Probability."},
+    {"year": "1937", "figure": "Claude E. Shannon", "event": "Applies Boole's 0/1 algebra to electrical switching circuits, laying the foundation for all modern digital computers."}
+  ],
+  "starter_prompts": [
+    "Explain Boole's Law of Duality (x² = x) and how it relates to Aristotle's Principle of Contradiction.",
+    "Walk me through Boole's 'clean beasts' example in Chapter VI step by step.",
+    "What do the coefficients 0/0 and 1/0 mean when interpreting a developed logical equation?",
+    "How does Boole's Elimination Rule f(1)f(0) = 0 work, and how does it differ from ordinary algebra?",
+    "How does Boole analyze Samuel Clarke and Spinoza in Chapter XIII?",
+    "Explain how Boole connects Symbolic Logic to the Theory of Probabilities in Chapter XVII.",
+    "Why does Boole say in Chapter XXII that the possibility of error separates logic from physical law?"
+  ]
+}

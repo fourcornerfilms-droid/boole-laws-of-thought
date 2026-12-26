@@ -1,0 +1,205 @@
+{
+  "title": "22-Week Laws of Thought Study Plan",
+  "subtitle": "Read George Boole's 1854 masterpiece at a steady pace of one chapter per week (starting with the Preface, Author's Note, and Ch. I in Week 1), with an optional First-Perusal Fast Track (omitting Ch. X, XIV, XIX).",
+  "total_weeks": 22,
+  "weeks": [
+    {
+      "week": 1,
+      "part": 1,
+      "part_title": "Part I: Foundations of Symbolic Logic",
+      "theme": "Preface, Author's Note & Ch. I: Nature and Design",
+      "chapters": ["preface", "note", "ch1"],
+      "focus": "Meet Boole's overarching vision for a mathematical science of the intellect, review his reading roadmap and prefatory note, and see why the laws of reasoning can be expressed in the symbolic language of a calculus.",
+      "key_question": "Why does Boole argue that the laws of thought can be discovered from a single clear instance rather than only from large statistical induction?"
+    },
+    {
+      "week": 2,
+      "part": 1,
+      "part_title": "Part I: Foundations of Symbolic Logic",
+      "theme": "Ch. II: Signs and their Laws",
+      "chapters": ["ch2"],
+      "focus": "Examine Boole's classification of literal symbols (classes), operational signs (+, −, ×), and the identity sign (=), culminating in the fundamental index law x² = x.",
+      "key_question": "Why does Boole claim the symbols of Logic obey the same laws as a quantitative algebra restricted to 0 and 1?"
+    },
+    {
+      "week": 3,
+      "part": 1,
+      "part_title": "Part I: Foundations of Symbolic Logic",
+      "theme": "Ch. III: Derivation of the Laws",
+      "chapters": ["ch3"],
+      "focus": "See how 0 (Nothing), 1 (Universe of Discourse), and 1 − x (contrary class) emerge from mental selection, and how Aristotle's Principle of Contradiction becomes x(1 − x) = 0.",
+      "key_question": "How does Boole derive Aristotle's Principle of Contradiction directly from the equation x² = x?"
+    },
+    {
+      "week": 4,
+      "part": 1,
+      "part_title": "Part I: Foundations of Symbolic Logic",
+      "theme": "Ch. IV: Division of Propositions",
+      "chapters": ["ch4"],
+      "focus": "Distinguish Primary Propositions (about things) from Secondary Propositions (about propositions), and learn how to translate universal, particular, and disjunctive statements into algebraic equations.",
+      "key_question": "How does Boole represent 'some' using an indefinite class symbol v, and how are exclusive vs. inclusive disjunctions written?"
+    },
+    {
+      "week": 5,
+      "part": 1,
+      "part_title": "Part I: Foundations of Symbolic Logic",
+      "theme": "Ch. V: Principles of Symbolic Reasoning",
+      "chapters": ["ch5"],
+      "focus": "Understand Boole's bold justification for uninterpretable intermediate steps and master the Development (Expansion) Theorem f(x) = f(1)x + f(0)(1 − x) and constituents.",
+      "key_question": "Why are we permitted to use algebraic steps that have no logical interpretation in the middle of a logical proof?"
+    },
+    {
+      "week": 6,
+      "part": 2,
+      "part_title": "Part II: Interpretation, Elimination & Reduction",
+      "theme": "Ch. VI: Of Interpretation",
+      "chapters": ["ch6"],
+      "focus": "Master the Canons of Interpretation for coefficients 1, 0, 0/0 (indefinite class), and 1/0 (impossible constituent = 0), illustrated with 'clean beasts' and responsible beings.",
+      "key_question": "What do the coefficients 0/0 and 1/0 mean logically when interpreting a developed equation?"
+    },
+    {
+      "week": 7,
+      "part": 2,
+      "part_title": "Part II: Interpretation, Elimination & Reduction",
+      "theme": "Ch. VII: Of Elimination",
+      "chapters": ["ch7"],
+      "focus": "Learn Boole's universal Elimination Rule f(1)f(0) = 0 for removing middle terms from any logical equation, generalizing syllogistic inference to any number of variables.",
+      "key_question": "Why can we eliminate any number of symbols from a single logical equation, unlike in ordinary quantitative algebra?"
+    },
+    {
+      "week": 8,
+      "part": 2,
+      "part_title": "Part II: Interpretation, Elimination & Reduction",
+      "theme": "Ch. VIII: Of Reduction",
+      "chapters": ["ch8"],
+      "focus": "Discover how to combine an arbitrary system of logical premises V₁ = 0, V₂ = 0, ... into a single equivalent equation via the Sum-of-Squares Reduction V₁² + V₂² + ... = 0.",
+      "key_question": "Why does squaring each premise equation and summing them preserve all logical information without introducing cancellation errors?"
+    },
+    {
+      "week": 9,
+      "part": 2,
+      "part_title": "Part II: Interpretation, Elimination & Reduction",
+      "theme": "Ch. IX: Methods of Abbreviation",
+      "chapters": ["ch9"],
+      "focus": "Practice Boole's practical shortcuts for simplifying complex logical systems, demonstrated on Aristotle's definition of virtue in the Nicomachean Ethics.",
+      "key_question": "When can two equations be added directly without squaring, and how does this speed up elimination?"
+    },
+    {
+      "week": 10,
+      "part": 2,
+      "part_title": "Part II: Interpretation, Elimination & Reduction",
+      "theme": "Ch. X: Conditions of a Perfect Method",
+      "chapters": ["ch10"],
+      "focus": "Explore the theoretical ideal of reducing any system of premises to a single equation V = 0 that itself satisfies the Law of Duality V(1 − V) = 0. (Optional on first perusal.)",
+      "key_question": "What makes a system of logical premises 'independent' in Boole's Chapter X sense?"
+    },
+    {
+      "week": 11,
+      "part": 3,
+      "part_title": "Part III: Secondary Propositions & Philosophical Analysis",
+      "theme": "Ch. XI: Of Secondary Propositions",
+      "chapters": ["ch11"],
+      "focus": "Transition from classes of things to the truth of propositions by interpreting symbols over Time (1 = eternity, 0 = never), unifying propositional logic with class algebra.",
+      "key_question": "How does Boole use the concept of Time to make secondary propositions obey the exact same algebra as primary ones?"
+    },
+    {
+      "week": 12,
+      "part": 3,
+      "part_title": "Part III: Secondary Propositions & Philosophical Analysis",
+      "theme": "Ch. XII: Methods in Secondary Propositions",
+      "chapters": ["ch12"],
+      "focus": "Apply development, interpretation, and elimination to hypothetical and conditional arguments, including worked analyses of Cicero's De Fato and Plato's Republic.",
+      "key_question": "How does Boole's calculus solve complex chains of conditional ('if... then...') premises in one unified procedure?"
+    },
+    {
+      "week": 13,
+      "part": 3,
+      "part_title": "Part III: Secondary Propositions & Philosophical Analysis",
+      "theme": "Ch. XIII: Analysis of Clarke and Spinoza",
+      "chapters": ["ch13"],
+      "focus": "Watch symbolic logic dissect classical metaphysics, uncovering hidden premises and verbal ambiguities in Samuel Clarke's Demonstration and Spinoza's Ethics.",
+      "key_question": "What logical flaws or unstated premises does Boole uncover in Spinoza's Ethics and Clarke's arguments?"
+    },
+    {
+      "week": 14,
+      "part": 3,
+      "part_title": "Part III: Secondary Propositions & Philosophical Analysis",
+      "theme": "Ch. XIV: Example of Analysis",
+      "chapters": ["ch14"],
+      "focus": "Follow a full worked demonstration of Chapter X's perfect-method reduction V(1 − V) = 0 applied to Clarke's arguments on matter, gravitation, and motion. (Optional on first perusal.)",
+      "key_question": "How does reducing Clarke's premises to V(1 − V) = 0 clarify what can and cannot be validly deduced?"
+    },
+    {
+      "week": 15,
+      "part": 3,
+      "part_title": "Part III: Secondary Propositions & Philosophical Analysis",
+      "theme": "Ch. XV: Of the Aristotelian Logic",
+      "chapters": ["ch15"],
+      "focus": "See classical conversion and all valid figures of the Aristotelian syllogism derived as special cases of Boolean elimination.",
+      "key_question": "Why does Boole conclude that Aristotelian syllogistic is a collection of scientific truths rather than a complete, fundamental science?"
+    },
+    {
+      "week": 16,
+      "part": 4,
+      "part_title": "Part IV: Theory of Probabilities & Constitution of the Intellect",
+      "theme": "Ch. XVI: Of the Theory of Probabilities",
+      "chapters": ["ch16"],
+      "focus": "Survey the foundations of probability from Pascal and Laplace to Donkin, connecting event frequencies with the probability of truth of propositions.",
+      "key_question": "Why does Boole argue that the Theory of Probabilities rests equally upon Logic and Arithmetic?"
+    },
+    {
+      "week": 17,
+      "part": 4,
+      "part_title": "Part IV: Theory of Probabilities & Constitution of the Intellect",
+      "theme": "Ch. XVII: General Method in Probabilities",
+      "chapters": ["ch17"],
+      "focus": "Study Boole's General Method: express the target event w as a logical development of data events, then transition from Logic to Algebra via V_s/p = V_t/q = V and Prob. w = (A + cC)/V.",
+      "key_question": "How does the indefinite coefficient 0/0 in logic correspond to an arbitrary probability constant c in Boole's probability formula?"
+    },
+    {
+      "week": 18,
+      "part": 4,
+      "part_title": "Part IV: Theory of Probabilities & Constitution of the Intellect",
+      "theme": "Ch. XVIII: Elementary Illustrations",
+      "chapters": ["ch18"],
+      "focus": "Work through concrete applications of the general probability method: thunder and hail, witness testimony, public health (fever/cholera), and uncertain hypothetical syllogisms.",
+      "key_question": "How do Boole's worked examples show when given probability data determine a unique answer versus only a bounded range?"
+    },
+    {
+      "week": 19,
+      "part": 4,
+      "part_title": "Part IV: Theory of Probabilities & Constitution of the Intellect",
+      "theme": "Ch. XIX: Of Statistical Conditions",
+      "chapters": ["ch19"],
+      "focus": "Derive Boole-Fréchet probability bounds (major and minor numerical limits) and consistency inequalities that guarantee unique, valid algebraic roots. (Optional on first perusal.)",
+      "key_question": "What are Boole's 'statistical conditions' and why are they needed to verify consistency and select the valid root?"
+    },
+    {
+      "week": 20,
+      "part": 4,
+      "part_title": "Part IV: Theory of Probabilities & Constitution of the Intellect",
+      "theme": "Ch. XX: Problems on Causes and Effects",
+      "chapters": ["ch20"],
+      "focus": "Tackle complex causal probability problems without assuming mutually exclusive causes, including Boole's famous challenge problem and critiques of Laplace's rule of succession.",
+      "key_question": "Why does Boole criticize Laplace's rule of succession and standard assumptions about independent causes?"
+    },
+    {
+      "week": 21,
+      "part": 4,
+      "part_title": "Part IV: Theory of Probabilities & Constitution of the Intellect",
+      "theme": "Ch. XXI: Probability of Judgments",
+      "chapters": ["ch21"],
+      "focus": "Analyze jury verdicts and deliberative assemblies (Poisson, Condorcet, Laplace, Cournot), showing what voting records alone can and cannot reveal about juror accuracy.",
+      "key_question": "Why does Boole prove that raw jury voting statistics alone cannot determine individual juror reliability without extra hypotheses?"
+    },
+    {
+      "week": 22,
+      "part": 4,
+      "part_title": "Part IV: Theory of Probabilities & Constitution of the Intellect",
+      "theme": "Ch. XXII: Constitution of the Intellect",
+      "chapters": ["ch22"],
+      "focus": "Conclude with Boole's sweeping philosophical synthesis on the nature of science, error, free will, unity and duality in ancient philosophy, education, and human purpose.",
+      "key_question": "How does the possibility of human error distinguish the mathematical laws of thought from the laws of physical nature?"
+    }
+  ]
+}

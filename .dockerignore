@@ -1,0 +1,11 @@
+node_modules
+dist
+build
+scripts
+data/sources
+data/book.json
+.env
+.env.*
+!.env.example
+*.log
+.git

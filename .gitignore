@@ -1,0 +1,16 @@
+# Secrets — NEVER commit
+.env
+.env.*
+!.env.example
+
+# Dependencies & local build artifacts
+node_modules/
+dist/
+build/
+*.log
+
+# Large raw source / intermediate JSON (boole.db is committed for zero-build deploy)
+data/sources/
+data/book.json
+data/boole.db-wal
+data/boole.db-shm
