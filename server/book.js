@@ -240,12 +240,18 @@ export function listCompanionSources(db) {
 
 export function getCompanionPassage(db, rawRef) {
   const s = String(rawRef || '').trim();
-  const m = s.match(/^(Thomson|Outline(?:\s+of\s+the\s+Necessary\s+Laws\s+of\s+Thought)?|Whately|Elements\s+of\s+Logic)\s*(?:,?\s*(?:p\.?|pp\.?|page)\s*(\d+)(?:\s*[-–]\s*(\d+))?|§\s*(\d+))$/i);
+  const m = s.match(/^(Thomson|Outline(?:\s+of\s+the\s+Necessary\s+Laws\s+of\s+Thought)?|Whately|Elements\s+of\s+Logic|Boole\s*1847|Mathematical\s+Analysis\s+of\s+Logic|MAL)\s*(?:,?\s*(?:p\.?|pp\.?|page)\s*(\d+)(?:\s*[-–]\s*(\d+))?|§\s*(\d+))$/i);
   if (!m) return null;
 
-  const isWhately = /^(whately|elements)/i.test(m[1]);
-  const sourceId = isWhately ? 'whately' : 'thomson';
-  const refPrefix = isWhately ? 'Whately' : 'Thomson';
+  let sourceId = 'thomson';
+  let refPrefix = 'Thomson';
+  if (/^(whately|elements)/i.test(m[1])) {
+    sourceId = 'whately';
+    refPrefix = 'Whately';
+  } else if (/^(boole\s*1847|mathematical|mal)/i.test(m[1])) {
+    sourceId = 'mal1847';
+    refPrefix = 'Boole 1847';
+  }
 
   try {
     const src = db.prepare('SELECT * FROM companion_sources WHERE id = ?').get(sourceId);

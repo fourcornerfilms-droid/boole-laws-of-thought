@@ -522,7 +522,7 @@ function renderSearchView() {
 
 function renderSearchResultsHtml(data) {
   if (!data) {
-    return `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">Enter a keyword or phrase above to search Boole's 144,000-word treatise plus companion works by William Thomson (<em>Outline of the Necessary Laws of Thought</em>) and Richard Whately (<em>Elements of Logic</em>).</div>`;
+    return `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">Enter a keyword or phrase above to search Boole's 1854 <em>Laws of Thought</em> plus companion works by Boole (1847 <em>Mathematical Analysis of Logic</em>), William Thomson (<em>Outline</em>), and Richard Whately (<em>Elements of Logic</em>).</div>`;
   }
   const comp = data.companion_results || [];
   if (!data.results.length && !comp.length) {
@@ -550,7 +550,7 @@ function renderSearchResultsHtml(data) {
       </div>
     ` : ''}
     ${comp.length ? `
-      <p style="font-size:13px;color:var(--muted);margin:20px 0 12px;">Showing ${comp.length} companion excerpts across <strong>Thomson's Outline &amp; Whately's Elements of Logic</strong></p>
+      <p style="font-size:13px;color:var(--muted);margin:20px 0 12px;">Showing ${comp.length} companion excerpts across <strong>Boole (1847), Thomson &amp; Whately</strong></p>
       <div class="chapter-list">
         ${comp.map((c) => `
           <div class="card" style="margin:0;border-left:3px solid var(--accent);">
@@ -785,6 +785,13 @@ function renderHistorySubtab() {
     <div class="section-header" style="margin-top:0;"><h2>Indexed Companion Knowledge Sources (AI + Search)</h2></div>
     <div class="grid-2" style="margin-bottom:20px;">
       <div class="card" style="margin:0;border-left:4px solid var(--accent);">
+        <span class="badge badge-green">1847 · Full Scanned Treatise</span>
+        <h3 style="margin:8px 0 4px;font-size:16px;">George Boole — <em>The Mathematical Analysis of Logic</em></h3>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">
+          Boole's groundbreaking 1847 essay introducing elective symbols, $x^2=x$, conversion, syllogisms, and hypotheticals. Indexed with LaTeX math and clickable <code>[[Boole 1847 p. X]]</code> citations.
+        </p>
+      </div>
+      <div class="card" style="margin:0;border-left:4px solid var(--accent);">
         <span class="badge badge-green">328 Pages · 84,733 Words</span>
         <h3 style="margin:8px 0 4px;font-size:16px;">William Thomson — <em>An Outline of the Necessary Laws of Thought</em></h3>
         <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">
@@ -884,7 +891,7 @@ function renderChatView() {
           <div class="card">
             <h3 style="margin:0 0 6px;">Ask anything about <em>The Laws of Thought</em></h3>
             <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">
-              This agent searches all 22 chapters &amp; 319 sections of Boole's <em>Laws of Thought</em>, plus two full indexed companion works—William Thomson's <em>Outline of the Necessary Laws of Thought</em> (328 pages) and Richard Whately's <em>Elements of Logic</em> (349 pages)—verifies symbolic algebra with the Boolean Engine, checks the Concordance &amp; Symbol Dictionary, and cites clickable passages.
+              This agent searches all 22 chapters &amp; 319 sections of Boole's 1854 <em>Laws of Thought</em>, plus three full indexed companion works—Boole's 1847 <em>Mathematical Analysis of Logic</em>, William Thomson's <em>Outline of the Necessary Laws of Thought</em>, and Richard Whately's <em>Elements of Logic</em>—verifies symbolic algebra with the Boolean Engine, checks the Concordance &amp; Symbol Dictionary, and cites clickable passages.
             </p>
             <div class="starter-grid">
               ${app.resources.starter_prompts.map((p) => `<button type="button" class="starter-btn" data-starter="${esc(p)}">${esc(p)}</button>`).join('')}

@@ -74,7 +74,7 @@ export function ensureDbPath() {
     const check = new DatabaseSync(target);
     const hasComp = check.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='companion_sources'").get();
     const compCount = hasComp ? (check.prepare('SELECT COUNT(*) AS n FROM companion_sources').get()?.n || 0) : 0;
-    if (!hasComp || compCount < 2) {
+    if (!hasComp || compCount < 3) {
       let savedProgress = [];
       try {
         savedProgress = check.prepare('SELECT device_id, state_json, updated_at FROM local_progress').all();
