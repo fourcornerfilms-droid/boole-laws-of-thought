@@ -4,7 +4,7 @@ import { exec } from 'node:child_process';
 import { URL } from 'node:url';
 import { IS_SEA, getDataDir, loadEnvFiles, readBinaryAsset } from './runtime.js';
 import { getDb } from './db.js';
-import { getChapter, getPassage, getResources, getStudyPlan, listChapters, searchBook } from './book.js';
+import { getChapter, getPassage, getResources, getStudyPlan, listChapters, listCompanionSources, searchBook, searchCompanion } from './book.js';
 import { evaluateBoolean } from './boolean_engine.js';
 import { askAgent } from './agent.js';
 
@@ -132,13 +132,20 @@ const server = http.createServer(async (req, res) => {
     // Health & status
     if (pathname === '/v1/health' && req.method === 'GET') {
       const chapters = listChapters(db);
+      const companions = listCompanionSources(db);
       return sendJson(res, 200, {
         ok: true,
         book: 'An Investigation of the Laws of Thought (George Boole, 1854)',
         chapters: chapters.length,
+        companion_sources: companions.length,
         ai_configured: Boolean(process.env.GEMINI_API_KEY),
         model: process.env.GEMINI_API_KEY ? (process.env.CHAT_MODEL || 'gemini-2.5-flash') : 'local-grounded',
       });
+    }
+
+    // Indexed companion knowledge sources
+    if (pathname === '/v1/companion' && req.method === 'GET') {
+      return sendJson(res, 200, { sources: listCompanionSources(db) });
     }
 
     // List all chapters
@@ -163,13 +170,15 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, p);
     }
 
-    // Full-text search
+    // Full-text search (Boole + companion knowledge sources)
     if (pathname === '/v1/search' && req.method === 'GET') {
       const q = url.searchParams.get('q') || '';
       const chapter_id = url.searchParams.get('chapter') || null;
       const limit = Math.min(40, Math.max(1, Number(url.searchParams.get('limit') || 20)));
       const any = url.searchParams.get('match') === 'any';
-      return sendJson(res, 200, searchBook(db, q, { limit, chapter_id, any }));
+      const primary = searchBook(db, q, { limit, chapter_id, any });
+      const companion = chapter_id ? { results: [] } : searchCompanion(db, q, { limit: Math.min(10, limit), any });
+      return sendJson(res, 200, { ...primary, companion_results: companion.results });
     }
 
     // 22-week study plan (Preface + Note + Ch. I in Week 1, then 1 chapter/week)

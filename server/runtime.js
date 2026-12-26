@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sea from 'node:sea';
+import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 
 export const IS_SEA = typeof sea?.isSea === 'function' && sea.isSea();
@@ -65,6 +66,32 @@ export function ensureDbPath() {
   if (!fs.existsSync(target)) {
     const raw = sea.getRawAsset('data/boole.db');
     fs.writeFileSync(target, Buffer.from(raw));
+    return target;
+  }
+
+  // Auto-upgrade existing user DB if embedded DB has new companion tables, preserving local_progress
+  try {
+    const check = new DatabaseSync(target);
+    const hasComp = check.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='companion_sources'").get();
+    if (!hasComp) {
+      let savedProgress = [];
+      try {
+        savedProgress = check.prepare('SELECT device_id, state_json, updated_at FROM local_progress').all();
+      } catch {}
+      check.close();
+      const raw = sea.getRawAsset('data/boole.db');
+      fs.writeFileSync(target, Buffer.from(raw));
+      if (savedProgress.length) {
+        const fresh = new DatabaseSync(target);
+        const ins = fresh.prepare('INSERT OR REPLACE INTO local_progress (device_id, state_json, updated_at) VALUES (?, ?, ?)');
+        for (const r of savedProgress) ins.run(r.device_id, r.state_json, r.updated_at);
+        fresh.close();
+      }
+    } else {
+      check.close();
+    }
+  } catch {
+    // Keep existing DB untouched if check fails
   }
   return target;
 }

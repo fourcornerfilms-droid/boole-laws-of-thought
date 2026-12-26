@@ -219,24 +219,29 @@ async function openCitationModal(rawRef) {
     const res = await fetch(`/v1/passage?ref=${encodeURIComponent(rawRef)}`);
     if (!res.ok) throw new Error('Not found');
     const data = await res.json();
-    kicker.textContent = data.chapter_title;
+    kicker.textContent = data.is_companion ? `Companion Source · ${data.chapter_title}` : data.chapter_title;
     title.textContent = data.reference;
     body.innerHTML = data.sections.slice(0, 4).map((s) => `
       <div style="margin-bottom:16px;">
-        <div style="margin-bottom:6px;"><span class="sec-num-badge">${esc(s.reference)}</span></div>
+        <div style="margin-bottom:6px;"><span class="sec-num-badge">${esc(s.reference)}</span>${s.heading && data.is_companion ? `<span style="margin-left:8px;font-size:12.5px;color:var(--muted);">${esc(s.heading)}</span>` : ''}</div>
         <div class="prose">${renderRichText(s.content)}</div>
       </div>
     `).join('');
     renderMath(body);
     const firstSec = data.sections[0]?.section_num || 1;
-    foot.innerHTML = `
-      <button type="button" class="btn btn-secondary btn-sm" id="modal-ask">Ask AI about this</button>
-      <button type="button" class="btn btn-primary btn-sm" id="modal-open">Open in Reader →</button>
-    `;
-    document.getElementById('modal-open').onclick = () => {
-      closeModal();
-      openChapter(data.chapter_id, firstSec);
-    };
+    foot.innerHTML = data.is_companion
+      ? `<button type="button" class="btn btn-primary btn-sm" id="modal-ask">Ask AI about this</button>`
+      : `
+        <button type="button" class="btn btn-secondary btn-sm" id="modal-ask">Ask AI about this</button>
+        <button type="button" class="btn btn-primary btn-sm" id="modal-open">Open in Reader →</button>
+      `;
+    const openBtn = document.getElementById('modal-open');
+    if (openBtn) {
+      openBtn.onclick = () => {
+        closeModal();
+        openChapter(data.chapter_id, firstSec);
+      };
+    }
     document.getElementById('modal-ask').onclick = () => {
       closeModal();
       askAboutSection(data.reference);
@@ -517,30 +522,53 @@ function renderSearchView() {
 
 function renderSearchResultsHtml(data) {
   if (!data) {
-    return `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">Enter a keyword or phrase above to search the entire 144,000-word treatise with stemmed FTS5 search.</div>`;
+    return `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">Enter a keyword or phrase above to search Boole's 144,000-word treatise and William Thomson's 84,000-word <em>Outline of the Necessary Laws of Thought</em>.</div>`;
   }
-  if (!data.results.length) {
+  const comp = data.companion_results || [];
+  if (!data.results.length && !comp.length) {
     return `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">No matches found for <strong>${esc(data.query)}</strong>. Try fewer words or different phrasing.</div>`;
   }
   return `
-    <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">Showing ${data.results.length} matching sections for <strong>${esc(data.query)}</strong></p>
-    <div class="chapter-list">
-      ${data.results.map((r) => `
-        <div class="card" style="margin:0;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-            <div>
-              <span class="chapter-ref">${esc(r.reference)}</span>
-              <span style="margin-left:8px;font-weight:700;">${esc(r.chapter_title)}</span>
+    ${data.results.length ? `
+      <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">Showing ${data.results.length} matching sections in <strong>Boole's Laws of Thought</strong> for <strong>${esc(data.query)}</strong></p>
+      <div class="chapter-list">
+        ${data.results.map((r) => `
+          <div class="card" style="margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+              <div>
+                <span class="chapter-ref">${esc(r.reference)}</span>
+                <span style="margin-left:8px;font-weight:700;">${esc(r.chapter_title)}</span>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-ghost btn-sm" data-ask-sec="${esc(r.reference)}">Ask AI</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-open-ch="${r.chapter_id}" data-open-sec="${r.section_num}">Open →</button>
+              </div>
             </div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn btn-ghost btn-sm" data-ask-sec="${esc(r.reference)}">Ask AI</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-open-ch="${r.chapter_id}" data-open-sec="${r.section_num}">Open →</button>
-            </div>
+            <p style="margin:0;font-size:14px;color:var(--ink-secondary);">${r.snippet}</p>
           </div>
-          <p style="margin:0;font-size:14px;color:var(--ink-secondary);">${r.snippet}</p>
-        </div>
-      `).join('')}
-    </div>
+        `).join('')}
+      </div>
+    ` : ''}
+    ${comp.length ? `
+      <p style="font-size:13px;color:var(--muted);margin:20px 0 12px;">Showing ${comp.length} companion excerpts in <strong>William Thomson's Outline of the Necessary Laws of Thought</strong></p>
+      <div class="chapter-list">
+        ${comp.map((c) => `
+          <div class="card" style="margin:0;border-left:3px solid var(--accent);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+              <div>
+                <span class="badge badge-gold">${esc(c.reference)}</span>
+                ${c.section_hint ? `<span style="margin-left:8px;font-weight:700;font-size:13.5px;">${esc(c.section_hint)}</span>` : ''}
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-ghost btn-sm" data-ask-sec="${esc(c.reference)}">Ask AI</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-cite="${esc(c.reference)}">Preview</button>
+              </div>
+            </div>
+            <p style="margin:0;font-size:14px;color:var(--ink-secondary);">${c.snippet}</p>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
   `;
 }
 
@@ -754,6 +782,18 @@ function renderBooleanLabSubtab() {
 
 function renderHistorySubtab() {
   return `
+    <div class="card" style="border-left:4px solid var(--accent);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+        <div>
+          <span class="badge badge-green">Indexed Companion Source (AI + Search)</span>
+          <h3 style="margin:8px 0 4px;">William Thomson — <em>An Outline of the Necessary Laws of Thought</em></h3>
+          <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink-secondary);">
+            <em>A Treatise on Pure and Applied Logic</em> (328 indexed pages, 84,733 words). Full text is indexed in SQLite FTS5 and automatically searched by the Ask AI Study Agent alongside Boole's 1854 treatise—with clickable <code>[[Thomson p. X]]</code> citations.
+          </p>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <h3 style="margin:0 0 14px;">Intellectual Lineage: Aristotle to Digital Computing</h3>
       <div class="timeline">
@@ -838,7 +878,7 @@ function renderChatView() {
           <div class="card">
             <h3 style="margin:0 0 6px;">Ask anything about <em>The Laws of Thought</em></h3>
             <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">
-              This agent searches all 22 chapters & 319 sections, verifies symbolic algebra with the built-in Boolean Engine, checks the Concordance, and cites exact sections you can click to read.
+              This agent searches all 22 chapters & 319 sections of Boole's <em>Laws of Thought</em>, plus the full 328-page companion text of William Thomson's <em>An Outline of the Necessary Laws of Thought</em>, verifies symbolic algebra with the Boolean Engine, checks the Concordance & Symbol Dictionary, and cites clickable passages.
             </p>
             <div class="starter-grid">
               ${app.resources.starter_prompts.map((p) => `<button type="button" class="starter-btn" data-starter="${esc(p)}">${esc(p)}</button>`).join('')}

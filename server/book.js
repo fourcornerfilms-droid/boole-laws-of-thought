@@ -94,6 +94,9 @@ export function parseReference(raw) {
 }
 
 export function getPassage(db, rawRef) {
+  const comp = getCompanionPassage(db, rawRef);
+  if (comp) return comp;
+
   const parsed = parseReference(rawRef);
   if (!parsed) return null;
   const ch = db.prepare('SELECT * FROM chapters WHERE num = ?').get(parsed.chapter_num);
@@ -222,6 +225,124 @@ export function findReferencesInText(text) {
     if (parseReference(m[0])) found.push(m[0]);
   }
   return [...new Set(found)];
+}
+
+export function listCompanionSources(db) {
+  try {
+    return db.prepare(`
+      SELECT id, short_name, title, author, year, page_count, chunk_count, word_count, summary
+      FROM companion_sources ORDER BY id ASC
+    `).all();
+  } catch {
+    return [];
+  }
+}
+
+export function getCompanionPassage(db, rawRef) {
+  const s = String(rawRef || '').trim();
+  const m = s.match(/^(?:Thomson|Outline(?:\s+of\s+the\s+Necessary\s+Laws\s+of\s+Thought)?)\s*(?:,?\s*(?:p\.?|pp\.?|page)\s*(\d+)(?:\s*[-–]\s*(\d+))?|§\s*(\d+))$/i);
+  if (!m) return null;
+
+  try {
+    const src = db.prepare('SELECT * FROM companion_sources WHERE id = ?').get('thomson');
+    if (!src) return null;
+    let rows = [];
+    if (m[1]) {
+      const p1 = Number(m[1]);
+      const p2 = m[2] ? Number(m[2]) : p1;
+      rows = db.prepare(`
+        SELECT id, source_id, pdf_page, book_page, section_hint, reference, content
+        FROM companion_chunks
+        WHERE source_id = 'thomson' AND book_page BETWEEN ? AND ?
+        ORDER BY book_page ASC, pdf_page ASC
+        LIMIT 4
+      `).all(p1, p2);
+      if (!rows.length) {
+        rows = db.prepare(`
+          SELECT id, source_id, pdf_page, book_page, section_hint, reference, content
+          FROM companion_chunks
+          WHERE source_id = 'thomson' AND pdf_page BETWEEN ? AND ?
+          ORDER BY pdf_page ASC
+          LIMIT 4
+        `).all(p1, p2);
+      }
+    } else if (m[3]) {
+      const secNum = m[3];
+      rows = db.prepare(`
+        SELECT id, source_id, pdf_page, book_page, section_hint, reference, content
+        FROM companion_chunks
+        WHERE source_id = 'thomson' AND (section_hint LIKE ? OR content LIKE ?)
+        ORDER BY book_page ASC
+        LIMIT 3
+      `).all(`§${secNum}%`, `%§ ${secNum}.%`);
+    }
+    if (!rows.length) return null;
+    const sections = rows.map((r) => ({
+      id: r.id,
+      chapter_id: null,
+      section_num: r.book_page,
+      reference: r.reference,
+      heading: r.section_hint || `Page ${r.book_page}`,
+      content: r.content,
+      plain_text: r.content,
+      footnotes: [],
+    }));
+    return {
+      reference: sections.length === 1 ? sections[0].reference : `Thomson p. ${rows[0].book_page}–${rows[rows.length - 1].book_page}`,
+      chapter_id: null,
+      chapter_num: null,
+      is_companion: true,
+      source_id: src.id,
+      source_title: src.title,
+      chapter_title: `${src.author} — ${src.title}`,
+      sections,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function searchCompanion(db, query, { limit = 8, source_id = null, any = false } = {}) {
+  const fts = sanitizeFtsQuery(query, any);
+  if (!fts) return { query, results: [] };
+
+  const sql = source_id
+    ? `SELECT c.id, c.source_id, c.pdf_page, c.book_page, c.section_hint, c.reference, c.content,
+              s.short_name AS source_name, s.title AS source_title, s.author AS source_author,
+              snippet(companion_fts, 4, '<mark>', '</mark>', '…', 36) AS snippet
+       FROM companion_fts
+       JOIN companion_chunks c ON c.id = companion_fts.chunk_id
+       JOIN companion_sources s ON s.id = c.source_id
+       WHERE companion_fts MATCH ? AND c.source_id = ?
+       ORDER BY rank
+       LIMIT ?`
+    : `SELECT c.id, c.source_id, c.pdf_page, c.book_page, c.section_hint, c.reference, c.content,
+              s.short_name AS source_name, s.title AS source_title, s.author AS source_author,
+              snippet(companion_fts, 4, '<mark>', '</mark>', '…', 36) AS snippet
+       FROM companion_fts
+       JOIN companion_chunks c ON c.id = companion_fts.chunk_id
+       JOIN companion_sources s ON s.id = c.source_id
+       WHERE companion_fts MATCH ?
+       ORDER BY rank
+       LIMIT ?`;
+
+  try {
+    const rows = source_id
+      ? db.prepare(sql).all(fts, source_id, limit)
+      : db.prepare(sql).all(fts, limit);
+    return { query, results: rows };
+  } catch {
+    const fallback = sanitizeFtsQuery(query.replace(/"/g, ''), true);
+    if (!fallback) return { query, results: [] };
+    try {
+      const rows = source_id
+        ? db.prepare(sql).all(fallback, source_id, limit)
+        : db.prepare(sql).all(fallback, limit);
+      return { query, results: rows };
+    } catch {
+      return { query, results: [] };
+    }
+  }
 }
 
 export { NUM_TO_ROMAN };
