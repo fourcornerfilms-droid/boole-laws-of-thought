@@ -522,7 +522,7 @@ function renderSearchView() {
 
 function renderSearchResultsHtml(data) {
   if (!data) {
-    return `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">Enter a keyword or phrase above to search Boole's 144,000-word treatise and William Thomson's 84,000-word <em>Outline of the Necessary Laws of Thought</em>.</div>`;
+    return `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">Enter a keyword or phrase above to search Boole's 144,000-word treatise plus companion works by William Thomson (<em>Outline of the Necessary Laws of Thought</em>) and Richard Whately (<em>Elements of Logic</em>).</div>`;
   }
   const comp = data.companion_results || [];
   if (!data.results.length && !comp.length) {
@@ -550,14 +550,14 @@ function renderSearchResultsHtml(data) {
       </div>
     ` : ''}
     ${comp.length ? `
-      <p style="font-size:13px;color:var(--muted);margin:20px 0 12px;">Showing ${comp.length} companion excerpts in <strong>William Thomson's Outline of the Necessary Laws of Thought</strong></p>
+      <p style="font-size:13px;color:var(--muted);margin:20px 0 12px;">Showing ${comp.length} companion excerpts across <strong>Thomson's Outline &amp; Whately's Elements of Logic</strong></p>
       <div class="chapter-list">
         ${comp.map((c) => `
           <div class="card" style="margin:0;border-left:3px solid var(--accent);">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
               <div>
                 <span class="badge badge-gold">${esc(c.reference)}</span>
-                ${c.section_hint ? `<span style="margin-left:8px;font-weight:700;font-size:13.5px;">${esc(c.section_hint)}</span>` : ''}
+                <span style="margin-left:8px;font-weight:700;font-size:13.5px;">${esc(c.source_author)}${c.section_hint ? ' · ' + esc(c.section_hint) : ''}</span>
               </div>
               <div style="display:flex;gap:6px;">
                 <button type="button" class="btn btn-ghost btn-sm" data-ask-sec="${esc(c.reference)}">Ask AI</button>
@@ -782,15 +782,21 @@ function renderBooleanLabSubtab() {
 
 function renderHistorySubtab() {
   return `
-    <div class="card" style="border-left:4px solid var(--accent);">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
-        <div>
-          <span class="badge badge-green">Indexed Companion Source (AI + Search)</span>
-          <h3 style="margin:8px 0 4px;">William Thomson — <em>An Outline of the Necessary Laws of Thought</em></h3>
-          <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink-secondary);">
-            <em>A Treatise on Pure and Applied Logic</em> (328 indexed pages, 84,733 words). Full text is indexed in SQLite FTS5 and automatically searched by the Ask AI Study Agent alongside Boole's 1854 treatise—with clickable <code>[[Thomson p. X]]</code> citations.
-          </p>
-        </div>
+    <div class="section-header" style="margin-top:0;"><h2>Indexed Companion Knowledge Sources (AI + Search)</h2></div>
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card" style="margin:0;border-left:4px solid var(--accent);">
+        <span class="badge badge-green">328 Pages · 84,733 Words</span>
+        <h3 style="margin:8px 0 4px;font-size:16px;">William Thomson — <em>An Outline of the Necessary Laws of Thought</em></h3>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">
+          <em>A Treatise on Pure and Applied Logic</em> (1842/1860). Indexed in SQLite FTS5 for Ask AI and Search, with clickable <code>[[Thomson p. X]]</code> citations.
+        </p>
+      </div>
+      <div class="card" style="margin:0;border-left:4px solid var(--accent);">
+        <span class="badge badge-green">349 Pages · 98,708 Words</span>
+        <h3 style="margin:8px 0 4px;font-size:16px;">Richard Whately — <em>Elements of Logic</em></h3>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);">
+          Analytical Outline, Synthetical Compendium, Fallacies, Province of Reasoning, and Ambiguous Terms (1826/1848). Indexed in SQLite FTS5 with clickable <code>[[Whately p. X]]</code> citations.
+        </p>
       </div>
     </div>
 
@@ -878,7 +884,7 @@ function renderChatView() {
           <div class="card">
             <h3 style="margin:0 0 6px;">Ask anything about <em>The Laws of Thought</em></h3>
             <p style="margin:0 0 12px;font-size:14px;color:var(--muted);">
-              This agent searches all 22 chapters & 319 sections of Boole's <em>Laws of Thought</em>, plus the full 328-page companion text of William Thomson's <em>An Outline of the Necessary Laws of Thought</em>, verifies symbolic algebra with the Boolean Engine, checks the Concordance & Symbol Dictionary, and cites clickable passages.
+              This agent searches all 22 chapters &amp; 319 sections of Boole's <em>Laws of Thought</em>, plus two full indexed companion works—William Thomson's <em>Outline of the Necessary Laws of Thought</em> (328 pages) and Richard Whately's <em>Elements of Logic</em> (349 pages)—verifies symbolic algebra with the Boolean Engine, checks the Concordance &amp; Symbol Dictionary, and cites clickable passages.
             </p>
             <div class="starter-grid">
               ${app.resources.starter_prompts.map((p) => `<button type="button" class="starter-btn" data-starter="${esc(p)}">${esc(p)}</button>`).join('')}

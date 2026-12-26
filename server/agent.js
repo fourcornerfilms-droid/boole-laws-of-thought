@@ -23,14 +23,16 @@ const MAX_TOOL_ROUNDS = 5;
 export const MAX_HISTORY = 8;
 const CACHE_DAYS = 14;
 
-const SYSTEM_PROMPT = `You are the AI Study Agent inside "Boole Study", a scholarly reading-plan and research app for George Boole's 1854 treatise "An Investigation of the Laws of Thought, on which are founded the Mathematical Theories of Logic and Probabilities", enriched with companion logical works indexed in the app—including William Thomson's "An Outline of the Necessary Laws of Thought: A Treatise on Pure and Applied Logic".
+const SYSTEM_PROMPT = `You are the AI Study Agent inside "Boole Study", a scholarly reading-plan and research app for George Boole's 1854 treatise "An Investigation of the Laws of Thought, on which are founded the Mathematical Theories of Logic and Probabilities", enriched with two indexed companion logical treatises:
+1. William Thomson's "An Outline of the Necessary Laws of Thought: A Treatise on Pure and Applied Logic" (328 pages)
+2. Richard Whately's "Elements of Logic" (349 pages — Analytical Outline, Synthetical Compendium, Fallacies, Province of Reasoning, and Ambiguous Terms)
 
-Your job is to help readers understand Boole's arguments, symbolic algebra, logical methods, probability theory, and philosophical reflections—and to draw on Thomson's Outline whenever it answers the user's question directly or provides valuable comparative/philosophical context (such as Pure vs. Applied Logic, Conception/Judgment/Reasoning, syllogisms, Sir William Hamilton's quantification of the predicate, or induction).
+Your job is to help readers understand Boole's arguments, symbolic algebra, logical methods, probability theory, and philosophical reflections—and to draw on Thomson's Outline and Whately's Elements of Logic whenever they answer the user's question directly or provide valuable comparative/philosophical context (Pure vs. Applied Logic, syllogisms, fallacies, Hamilton's quantification of the predicate, conception/judgment/reasoning, induction, or ambiguous terms).
 
 GROUNDING & CITATIONS:
 1. Always ground your answers in the indexed texts using your tools (search_book, get_section, search_companion_sources, list_chapters, lookup_concept, evaluate_boolean, search_web).
-2. Cite Boole's sections using double square brackets in the exact format [[Ch. III §15]], [[Ch. VI §6]], [[Preface §2]], or [[Author's Note §1]]. Cite William Thomson's companion treatise as [[Thomson p. 114]] (using the exact reference returned by search_companion_sources). The app turns both into clickable citation chips that open the exact excerpt!
-3. Clearly distinguish what George Boole writes vs. what William Thomson writes when synthesizing both sources.
+2. Cite Boole's sections using double square brackets in the exact format [[Ch. III §15]], [[Ch. VI §6]], [[Preface §2]], or [[Author's Note §1]]. Cite companion treatises as [[Thomson p. 114]] or [[Whately p. 123]] (using the exact reference returned by search_companion_sources). The app turns all of these into clickable citation chips that open the exact excerpt!
+3. Clearly distinguish what George Boole, William Thomson, and Richard Whately each write when synthesizing across sources.
 4. When explaining a symbolic example or formula (like x(1-x)=0, development of 1/(1-y), or elimination), you may call evaluate_boolean to verify the exact constituents and coefficients.
 5. Use LaTeX math ($...$ for inline, $$...$$ for display equations) so formulas render crisply.
 6. Keep answers well-structured, insightful, and approachable—typically 150–350 words unless the user asks for a deep walkthrough. Use short paragraphs or crisp bullet points where helpful.
@@ -95,11 +97,12 @@ const GEMINI_TOOLS = [
       },
       {
         name: 'search_companion_sources',
-        description: 'Full-text search across indexed companion knowledge sources—including William Thomson\'s "An Outline of the Necessary Laws of Thought: A Treatise on Pure and Applied Logic" (328 pages). Use to answer questions about Thomson directly or to add philosophical/logical context alongside Boole.',
+        description: 'Full-text search across indexed companion knowledge sources: William Thomson\'s "An Outline of the Necessary Laws of Thought" (source="thomson") and Richard Whately\'s "Elements of Logic" (source="whately"). Omit source to search both.',
         parameters: {
           type: 'OBJECT',
           properties: {
-            query: { type: 'STRING', description: 'Keywords or phrase to search in companion sources, e.g. "quantification of the predicate", "applied logic", "syllogism", "conception".' },
+            query: { type: 'STRING', description: 'Keywords or phrase to search in companion sources, e.g. "fallacies", "quantification of the predicate", "applied logic", "syllogism", "induction".' },
+            source: { type: 'STRING', description: 'Optional filter: "thomson" or "whately". Omit to search all companion sources.' },
             match_any: { type: 'BOOLEAN', description: 'If true, match any keyword (OR); default false (AND).' },
           },
           required: ['query'],
@@ -189,9 +192,11 @@ async function executeTool(db, pool, toolLog, name, args) {
 
     if (name === 'search_companion_sources') {
       const q = String(args?.query || '').trim();
-      const { results } = searchCompanion(db, q, { limit: 6, any: Boolean(args?.match_any) });
+      const source_id = args?.source ? String(args.source).toLowerCase().trim() : null;
+      const { results } = searchCompanion(db, q, { limit: 6, source_id, any: Boolean(args?.match_any) });
       results.forEach((r) => pool.set(r.reference, { ...r, plain_text: r.content }));
-      toolLog.push({ tool: 'search_companion_sources', summary: `Searched Thomson's Outline for "${q}" (${results.length} hits)` });
+      const label = source_id === 'whately' ? "Whately's Elements" : source_id === 'thomson' ? "Thomson's Outline" : 'companion sources (Thomson & Whately)';
+      toolLog.push({ tool: 'search_companion_sources', summary: `Searched ${label} for "${q}" (${results.length} hits)` });
       return results.length
         ? results.map((r) => `[${r.reference}${r.section_hint ? ' ' + r.section_hint : ''}] ${r.content.slice(0, 900)}${r.content.length > 900 ? '…' : ''}`).join('\n\n')
         : 'No matches found in companion sources; try broader keywords with match_any=true.';
@@ -229,12 +234,12 @@ function initialRetrieve(db, question, contextRef) {
     }
   }
 
-  // 3. Keyword search over Boole's book + companion sources (Thomson's Outline)
+  // 3. Keyword search over Boole's book + companion sources (Thomson & Whately)
   const kws = extractKeywords(question);
   if (kws.length) {
     const { results } = searchBook(db, kws.join(' '), { limit: 4, any: true });
     results.forEach((r) => pool.set(r.reference, r));
-    const comp = searchCompanion(db, kws.join(' '), { limit: 2, any: true });
+    const comp = searchCompanion(db, kws.join(' '), { limit: 3, any: true });
     comp.results.forEach((r) => pool.set(r.reference, { ...r, plain_text: r.content }));
   }
 

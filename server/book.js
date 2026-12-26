@@ -240,41 +240,45 @@ export function listCompanionSources(db) {
 
 export function getCompanionPassage(db, rawRef) {
   const s = String(rawRef || '').trim();
-  const m = s.match(/^(?:Thomson|Outline(?:\s+of\s+the\s+Necessary\s+Laws\s+of\s+Thought)?)\s*(?:,?\s*(?:p\.?|pp\.?|page)\s*(\d+)(?:\s*[-–]\s*(\d+))?|§\s*(\d+))$/i);
+  const m = s.match(/^(Thomson|Outline(?:\s+of\s+the\s+Necessary\s+Laws\s+of\s+Thought)?|Whately|Elements\s+of\s+Logic)\s*(?:,?\s*(?:p\.?|pp\.?|page)\s*(\d+)(?:\s*[-–]\s*(\d+))?|§\s*(\d+))$/i);
   if (!m) return null;
 
+  const isWhately = /^(whately|elements)/i.test(m[1]);
+  const sourceId = isWhately ? 'whately' : 'thomson';
+  const refPrefix = isWhately ? 'Whately' : 'Thomson';
+
   try {
-    const src = db.prepare('SELECT * FROM companion_sources WHERE id = ?').get('thomson');
+    const src = db.prepare('SELECT * FROM companion_sources WHERE id = ?').get(sourceId);
     if (!src) return null;
     let rows = [];
-    if (m[1]) {
-      const p1 = Number(m[1]);
-      const p2 = m[2] ? Number(m[2]) : p1;
+    if (m[2]) {
+      const p1 = Number(m[2]);
+      const p2 = m[3] ? Number(m[3]) : p1;
       rows = db.prepare(`
         SELECT id, source_id, pdf_page, book_page, section_hint, reference, content
         FROM companion_chunks
-        WHERE source_id = 'thomson' AND book_page BETWEEN ? AND ?
+        WHERE source_id = ? AND book_page BETWEEN ? AND ?
         ORDER BY book_page ASC, pdf_page ASC
         LIMIT 4
-      `).all(p1, p2);
+      `).all(sourceId, p1, p2);
       if (!rows.length) {
         rows = db.prepare(`
           SELECT id, source_id, pdf_page, book_page, section_hint, reference, content
           FROM companion_chunks
-          WHERE source_id = 'thomson' AND pdf_page BETWEEN ? AND ?
+          WHERE source_id = ? AND pdf_page BETWEEN ? AND ?
           ORDER BY pdf_page ASC
           LIMIT 4
-        `).all(p1, p2);
+        `).all(sourceId, p1, p2);
       }
-    } else if (m[3]) {
-      const secNum = m[3];
+    } else if (m[4]) {
+      const secNum = m[4];
       rows = db.prepare(`
         SELECT id, source_id, pdf_page, book_page, section_hint, reference, content
         FROM companion_chunks
-        WHERE source_id = 'thomson' AND (section_hint LIKE ? OR content LIKE ?)
+        WHERE source_id = ? AND (section_hint LIKE ? OR content LIKE ?)
         ORDER BY book_page ASC
         LIMIT 3
-      `).all(`§${secNum}%`, `%§ ${secNum}.%`);
+      `).all(sourceId, `%§${secNum}%`, `%§ ${secNum}%`);
     }
     if (!rows.length) return null;
     const sections = rows.map((r) => ({
@@ -288,7 +292,7 @@ export function getCompanionPassage(db, rawRef) {
       footnotes: [],
     }));
     return {
-      reference: sections.length === 1 ? sections[0].reference : `Thomson p. ${rows[0].book_page}–${rows[rows.length - 1].book_page}`,
+      reference: sections.length === 1 ? sections[0].reference : `${refPrefix} p. ${rows[0].book_page}–${rows[rows.length - 1].book_page}`,
       chapter_id: null,
       chapter_num: null,
       is_companion: true,
