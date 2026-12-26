@@ -309,5 +309,327 @@
     "How does Boole analyze Samuel Clarke and Spinoza in Chapter XIII?",
     "Explain how Boole connects Symbolic Logic to the Theory of Probabilities in Chapter XVII.",
     "Why does Boole say in Chapter XXII that the possibility of error separates logic from physical law?"
+  ],
+  "symbol_dictionary": [
+    {
+      "id": "sym-xyz",
+      "symbol_latex": "x, y, z, \\dots",
+      "name": "Literal Class / Truth-Time Symbols",
+      "category": "Class & Logic",
+      "meaning": "In Primary Propositions (Ch. II–X), literal letters represent classes of things or mental acts of selection (e.g. x = 'white things', y = 'sheep'). In Secondary Propositions (Ch. XI–XIV), they denote the portions of time for which a proposition X, Y, Z is true.",
+      "origin": "René Descartes (La Géométrie, 1637) popularized letters from the end of the alphabet (x, y, z) for unknowns; Boole (1847, 1854) repurposed them as 'elective symbols' representing mental selection from the universe of discourse.",
+      "example_latex": "xy = \\text{white sheep}",
+      "refs": ["Ch. II §3", "Ch. XI §3"]
+    },
+    {
+      "id": "sym-one",
+      "symbol_latex": "1",
+      "name": "The Universe of Discourse / Eternity",
+      "category": "Class & Logic",
+      "meaning": "Represents the totality of all conceivable objects under discussion (the 'Universe of Discourse') in Primary Propositions, and Eternity (all time / unconditional truth) in Secondary Propositions. Acts as the multiplicative identity: 1·x = x.",
+      "origin": "Derived from the Hindu-Arabic numeral 1; Boole (1847, 1854) gave it its logical meaning by observing that selecting 'all things' leaves any subsequent class x unchanged, mirroring 1 × x = x in arithmetic.",
+      "example_latex": "1 \\cdot x = x",
+      "refs": ["Ch. III §4", "Ch. XI §6"]
+    },
+    {
+      "id": "sym-zero",
+      "symbol_latex": "0",
+      "name": "Nothing / Empty Class / Never",
+      "category": "Class & Logic",
+      "meaning": "Represents the empty class ('Nothing') in Primary Propositions, and Never (falsity at all times) in Secondary Propositions. Satisfies 0·x = 0 and serves as the right-hand side of reduced logical equations V = 0.",
+      "origin": "Originated in ancient India (śūnya, Brahmagupta 628 CE) and reached Europe via Al-Khwarizmi and Fibonacci (1202). Boole proved in Ch. III that 0 is the unique logical symbol obeying 0·y = 0.",
+      "example_latex": "x(1 - x) = 0",
+      "refs": ["Ch. III §4", "Ch. XI §6"]
+    },
+    {
+      "id": "sym-complement",
+      "symbol_latex": "1 - x \\;\\text{ and }\\; \\bar{x}",
+      "name": "Contrary Class / Logical Complement ('Not-x')",
+      "category": "Class & Logic",
+      "meaning": "Denotes everything in the Universe of Discourse that is NOT in class x (e.g. 'not-men'). In long developments and probability tables, Boole frequently abbreviates 1 − x with an overbar as x̄ (over 1,100 occurrences in the treatise).",
+      "origin": "1 − x comes directly from Boole's subtraction of class x from the Universe 1 (Ch. III §4). The overbar vinculum (x̄) dates to medieval/Renaissance grouping notation (Chuquet 1484, Viète 1591) and became standard shorthand for negation in Boolean algebra.",
+      "example_latex": "x + (1 - x) = 1, \\quad \\bar{x} \\equiv 1 - x",
+      "refs": ["Ch. III §4", "Ch. V §10"]
+    },
+    {
+      "id": "sym-v",
+      "symbol_latex": "v",
+      "name": "Indefinite Class Symbol ('Some')",
+      "category": "Class & Logic",
+      "meaning": "Represents an indefinite class—used to translate particular propositions ('Some X are Y') and non-convertible universal propositions ('All Y are X' written as y = vx, meaning every y is some x). Usually eliminated later via Ch. VII.",
+      "origin": "Introduced by George Boole in 1847–1854 (likely from Latin 'variabilis' or simply the letter preceding w, x, y, z) to express existential/particular quantification within an equational algebra.",
+      "example_latex": "y = vx \\;\\text{ ('All } y \\text{ are } x\\text{')}",
+      "refs": ["Ch. IV §8", "Ch. VI §12"]
+    },
+    {
+      "id": "sym-w",
+      "symbol_latex": "w",
+      "name": "Target / Sought Class or Event",
+      "category": "Class & Logic",
+      "meaning": "Commonly denotes the unknown or sought class in logical interpretation problems (Ch. VI–IX) and the target event whose probability Prob. w is to be determined in the General Method of Probabilities (Ch. XVII–XXI).",
+      "origin": "Following Descartes' late-alphabet convention for unknowns (w, x, y, z), Boole reserved w for the dependent/target variable solved in terms of given data x, y, z.",
+      "example_latex": "w = A + 0\\,B + \\frac{0}{0}\\,C + \\frac{1}{0}\\,D",
+      "refs": ["Ch. VI §12", "Ch. XVII §8"]
+    },
+    {
+      "id": "sym-index",
+      "symbol_latex": "x^2 = x \\;\\text{ (and } x^n = x\\text{)}",
+      "name": "Index / Exponent & Law of Duality",
+      "category": "Class & Logic",
+      "meaning": "Superscript exponents indicate repeated application of a mental selection. Because selecting 'white things' twice yields the same class as selecting once, Boole derives the foundational Law of Duality x² = x (which has only numerical roots 0 and 1).",
+      "origin": "Superscript exponent notation was standardized by René Descartes (1637). Its idempotent logical law x² = x is George Boole's signature discovery (1847, 1854), later named 'idempotence' by Benjamin Peirce (1870).",
+      "example_latex": "x^2 = x \\implies x(1 - x) = 0",
+      "refs": ["Ch. II §9", "Ch. III §15"]
+    },
+    {
+      "id": "sym-mul",
+      "symbol_latex": "xy, \\; \\times, \\; \\cdot",
+      "name": "Logical Conjunction / Mental Selection ('And')",
+      "category": "Operators & Relations",
+      "meaning": "Juxtaposition (xy) or explicit multiplication (×, ·) denotes the intersection of classes—objects possessing BOTH attribute x and attribute y. In probabilities, it denotes the compound event that both x and y occur.",
+      "origin": "Juxtaposition for multiplication appeared in Michael Stifel (1544) and Thomas Harriot (1631); the cross × was introduced by William Oughtred (Clavis Mathematicae, 1631), and the centered dot · by Gottfried Leibniz (1698) to avoid confusion with the letter x.",
+      "example_latex": "xy = yx \\quad (\\text{Commutative Law})",
+      "refs": ["Ch. II §6", "Ch. II §8"]
+    },
+    {
+      "id": "sym-plus",
+      "symbol_latex": "+",
+      "name": "Logical Aggregation / Disjunction ('Or', Exclusive)",
+      "category": "Operators & Relations",
+      "meaning": "Combines two mutually exclusive classes into one aggregate class ('x or y, but not both'). For inclusive 'or' (x or y or both), Boole writes x + y(1 − x) or x(1 − y) + y(1 − x) + xy so terms stay disjoint.",
+      "origin": "First printed by Johannes Widmann (1489) as mercantile surplus marks, likely evolving from a cursive ligature of Latin 'et' ('and'). Adopted into algebra by Robert Recorde (1557).",
+      "example_latex": "z(x + y) = zx + zy",
+      "refs": ["Ch. II §6", "Ch. IV §6"]
+    },
+    {
+      "id": "sym-minus",
+      "symbol_latex": "-",
+      "name": "Logical Exception / Subtraction ('Except')",
+      "category": "Operators & Relations",
+      "meaning": "Removes a subclass from a larger class ('all x except y', written x − y), valid strictly when y is contained in x. Used universally to form the contrary class 1 − x and to move equations into standard form V = 0.",
+      "origin": "First printed alongside + by Johannes Widmann (1489), probably from a horizontal bar marking tare weight or deficiency in medieval trade.",
+      "example_latex": "x - y = \\text{men, except Asiatics}",
+      "refs": ["Ch. II §6", "Ch. II §11"]
+    },
+    {
+      "id": "sym-eq",
+      "symbol_latex": "=",
+      "name": "Logical Identity / Equality ('Is / Are')",
+      "category": "Operators & Relations",
+      "meaning": "The copula of Boole's logic: asserts that two expressions denote the exact same class of objects (Primary Propositions) or the exact same set of times of truth (Secondary Propositions).",
+      "origin": "Invented by Welsh mathematician Robert Recorde in The Whetstone of Witte (1557), choosing two parallel lines 'bicause noe 2 thynges can be moare equalle.'",
+      "example_latex": "x = yz",
+      "refs": ["Ch. II §6", "Ch. IV §2"]
+    },
+    {
+      "id": "sym-therefore",
+      "symbol_latex": "\\therefore",
+      "name": "Therefore (Logical Inference)",
+      "category": "Operators & Relations",
+      "meaning": "Marks a deduced conclusion following from preceding premises or algebraic transformations (appears 29 times across Boole's derivations).",
+      "origin": "Introduced by Swiss mathematician Johann Rahn in Teutsche Algebra (1659) and popularized in English mathematics through Thomas Brancker's 1668 translation.",
+      "example_latex": "x^2 = x, \\; \\therefore \\; x(1-x) = 0",
+      "refs": ["Ch. III §15", "Ch. VII §4"]
+    },
+    {
+      "id": "sym-ineq",
+      "symbol_latex": "<, \\; >, \\; \\le, \\; \\ge",
+      "name": "Inequalities & Statistical Bounds",
+      "category": "Operators & Relations",
+      "meaning": "Express numerical bounds on probabilities (0 ≤ p ≤ 1) and Boole's Chapter XIX 'Statistical Conditions' (major and minor limits ensuring probability data are mutually consistent).",
+      "origin": "Strict signs < and > were introduced by Thomas Harriot (Artis Analyticae Praxis, 1631); the combined ≤ and ≥ forms were introduced by Pierre Bouguer (1734).",
+      "example_latex": "\\max(0, p + q - 1) \\le \\operatorname{Prob.}(xy) \\le \\min(p, q)",
+      "refs": ["Ch. XIX §4", "Ch. XIX §7"]
+    },
+    {
+      "id": "sym-pm-sqrt",
+      "symbol_latex": "\\pm, \\; \\sqrt{\\phantom{x}}",
+      "name": "Plus-Minus & Square Root (Radical)",
+      "category": "Operators & Relations",
+      "meaning": "Appear when solving quadratic algebraic equations arising in the General Method of Probabilities (Ch. XVIII–XXI), where Boole's statistical conditions uniquely select which sign (+ or −) gives the valid probability in [0, 1].",
+      "origin": "The ± sign was introduced by William Oughtred (1631) and Albert Girard (1626). The radical sign √ was introduced by Christoph Rudolff (Coss, 1525) from a stylized lowercase 'r' (Latin 'radix', root), with Descartes (1637) adding the top vinculum bar.",
+      "example_latex": "u = \\frac{a \\pm \\sqrt{a^2 - 4b}}{2}",
+      "refs": ["Ch. XVIII §4", "Ch. XXI §6"]
+    },
+    {
+      "id": "sym-ratio",
+      "symbol_latex": "\\colon",
+      "name": "Ratio / Proportion Sign",
+      "category": "Operators & Relations",
+      "meaning": "Expresses ratios between event probabilities or frequencies (e.g. a : b), especially when comparing conditional odds and witness reliability.",
+      "origin": "Introduced by Gottfried Wilhelm Leibniz (1684) for division and ratio, and widely used in 18th–19th century British proportion notation (a : b :: c : d).",
+      "example_latex": "p \\colon (1 - p)",
+      "refs": ["Ch. XVI §5", "Ch. XXI §4"]
+    },
+    {
+      "id": "sym-ellipsis",
+      "symbol_latex": "\\dots, \\; \\dotsc",
+      "name": "Ellipsis (Continuation)",
+      "category": "Operators & Relations",
+      "meaning": "Denotes an indefinite sequence of variables, premises, or constituents (e.g. x₁, x₂, …, xₙ or V₁² + V₂² + … = 0), emphasizing that Boole's methods generalize to any finite number of terms.",
+      "origin": "Adapted from classical typographic punctuation into 18th-century mathematical series notation (Euler, Lagrange) to indicate omitted intermediate terms.",
+      "example_latex": "V_1^2 + V_2^2 + \\dots + V_n^2 = 0",
+      "refs": ["Ch. V §11", "Ch. VIII §4"]
+    },
+    {
+      "id": "sym-func",
+      "symbol_latex": "f(x), \\; \\phi(x), \\; \\psi(x)",
+      "name": "Arbitrary Logical Functions",
+      "category": "Functions & Canons",
+      "meaning": "Represent any algebraic expression built from logical symbols x, y, z (such as rational fractions or polynomials) before expansion into constituents. Boole uses f(x) and φ(x) extensively (φ appears over 130 times).",
+      "origin": "Function notation f(x) was introduced by Leonhard Euler (1734), with Greek φ(x) and ψ(x) popularized by Lagrange and Laplace for arbitrary functions in analysis and calculus of variations.",
+      "example_latex": "f(x) = f(1)x + f(0)(1 - x)",
+      "refs": ["Ch. V §10", "Ch. VII §3"]
+    },
+    {
+      "id": "sym-moduli",
+      "symbol_latex": "f(1), \\; f(0)",
+      "name": "Moduli / Coefficients of Development",
+      "category": "Functions & Canons",
+      "meaning": "The numerical values obtained by substituting x = 1 and x = 0 into a logical function f(x). They serve as the exact coefficients of the constituents x and (1 − x) in Boole's Expansion Theorem, and their product f(1)f(0) = 0 eliminates x.",
+      "origin": "Introduced by George Boole (1847, Ch. V & VII of 1854) by analogy with Maclaurin/Taylor series expansion—an exact 2-point interpolation on the domain {0, 1}.",
+      "example_latex": "f(1)\\,f(0) = 0 \\quad (\\text{Elimination of } x)",
+      "refs": ["Ch. V §10", "Ch. VII §3"]
+    },
+    {
+      "id": "sym-0-over-0",
+      "symbol_latex": "\\frac{0}{0}",
+      "name": "Indefinite Logical Coefficient",
+      "category": "Functions & Canons",
+      "meaning": "One of Boole's four Canons of Interpretation: when a constituent has coefficient 0/0, it indicates an indefinite part of that class ('all, some, or none')—meaning the premises leave that constituent unconstrained.",
+      "origin": "In ordinary calculus, 0/0 is an indeterminate form (L'Hôpital, Euler). Boole (1854, Ch. VI §12) gave it a rigorous logical meaning as the symbol of an indefinite class (equivalent to multiplying by an arbitrary v).",
+      "example_latex": "w = xy + \\frac{0}{0}\\,x(1-y)",
+      "refs": ["Ch. VI §12", "Ch. XVII §8"]
+    },
+    {
+      "id": "sym-1-over-0",
+      "symbol_latex": "\\frac{1}{0} \\;\\text{ (or } \\frac{a}{b} \\notin \\{0,1\\}\\text{)}",
+      "name": "Impossible / Forbidden Constituent Coefficient",
+      "category": "Functions & Canons",
+      "meaning": "In Boole's Canons of Interpretation, any constituent whose coefficient is 1/0 (or any finite number other than 0 or 1) MUST independently be equated to 0—revealing an implicit logical constraint (impossible combination) hidden in the premises.",
+      "origin": "In ordinary algebra 1/0 is undefined/infinite; Boole (1854, Ch. VI §12) proved via the Law of Duality w(1 − w) = 0 that any constituent carrying a non-{0, 1} coefficient must vanish identically.",
+      "example_latex": "\\text{Coeff. } \\frac{1}{0} \\text{ on } (1-x)y \\implies (1-x)y = 0",
+      "refs": ["Ch. VI §12", "Ch. VIII §2"]
+    },
+    {
+      "id": "sym-V",
+      "symbol_latex": "V, \\; V_1, \\; V_2, \\dots",
+      "name": "Logical Equation Polynomial & Probability Denominator",
+      "category": "Functions & Canons",
+      "meaning": "In Logic (Ch. VIII–X), V = 0 denotes a single equation summarizing a system of premises (ideally satisfying V(1 − V) = 0). In Probabilities (Ch. XVII–XXI), V denotes the sum of all possible constituents (V = A + B + C), acting as the normalization denominator.",
+      "origin": "Standard 19th-century algebraic convention (Lagrange, Laplace) for a composite function or value; adopted by Boole as the canonical symbol for reduced logical equations and probability totals.",
+      "example_latex": "V = V_1^2 + V_2^2 + \\dots = 0",
+      "refs": ["Ch. VIII §4", "Ch. X §2", "Ch. XVII §8"]
+    },
+    {
+      "id": "sym-Vs-Vt",
+      "symbol_latex": "V_x, \\; V_y, \\; V_s, \\; V_t",
+      "name": "Partial Constituent Sums (Probability Method)",
+      "category": "Probability & Analysis",
+      "meaning": "Denotes the sum of those constituents in V that contain the variable x (or s, t). Used to form Boole's fundamental algebraic system V_s / p = V_t / q = V connecting logical structure to numerical probabilities p, q.",
+      "origin": "Subscripted partial-sum notation introduced by Boole in Chapter XVII of The Laws of Thought (1854) to bridge the logical development of events with algebraic probability equations.",
+      "example_latex": "\\frac{V_s}{p} = \\frac{V_t}{q} = V",
+      "refs": ["Ch. XVII §8", "Ch. XVIII §1"]
+    },
+    {
+      "id": "sym-prime",
+      "symbol_latex": "x', \\; y', \\; z'",
+      "name": "Prime Notation (Transformed / Auxiliary Variables)",
+      "category": "Functions & Canons",
+      "meaning": "Marks a second, modified, or related variable/class (e.g. x' as a transformed probability variable or an alternative hypothesis related to x).",
+      "origin": "Popularized by Joseph-Louis Lagrange (Théorie des fonctions analytiques, 1797) for derived quantities and widely used in 19th-century algebra for paired variables.",
+      "example_latex": "p' = 1 - p, \\quad x' = 1 - x",
+      "refs": ["Ch. XVII §12", "Ch. XX §6"]
+    },
+    {
+      "id": "sym-c",
+      "symbol_latex": "c, \\; c_1, \\; c_2, \\dots",
+      "name": "Arbitrary Probability Constants",
+      "category": "Probability & Analysis",
+      "meaning": "Numerical constants between 0 and 1 that replace the indefinite logical coefficient 0/0 when passing from Logic to Probability. They represent missing conditional probabilities not fixed by the given data.",
+      "origin": "From Latin 'constans' (fixed/arbitrary constant, standard since Euler). Boole (Ch. XVII §8) showed that every 0/0 term in Logic becomes an arbitrary constant c ∈ [0, 1] in Probability.",
+      "example_latex": "\\operatorname{Prob.}\\, w = \\frac{A + cC}{V}",
+      "refs": ["Ch. XVII §8", "Ch. XVIII §3"]
+    },
+    {
+      "id": "sym-pq",
+      "symbol_latex": "p, \\; q, \\; r, \\; s, \\; t",
+      "name": "Known Probabilities & Event Parameters",
+      "category": "Probability & Analysis",
+      "meaning": "Denote given numerical probabilities of data events (e.g. p = Prob. x, q = Prob. y) or auxiliary event symbols (s, t) introduced to represent compound premises in Chapters XVII–XXI.",
+      "origin": "From Latin 'probabilitas' (p, followed alphabetically by q, r, s, t), established in 18th–19th century probability treatises by Jacob Bernoulli, De Moivre, and Laplace.",
+      "example_latex": "\\operatorname{Prob.}\\, x = p, \\quad \\operatorname{Prob.}\\, y = q",
+      "refs": ["Ch. XVI §4", "Ch. XVII §4"]
+    },
+    {
+      "id": "sym-prob",
+      "symbol_latex": "\\operatorname{Prob.}\\, w",
+      "name": "Probability Operator",
+      "category": "Probability & Analysis",
+      "meaning": "Denotes the numerical probability (a real number in [0, 1]) that the event or proposition w occurs / is true (appears over 100 times in Part IV).",
+      "origin": "Abbreviation of English 'Probability' (Latin 'probabilitas', from 'probabilis', provable/approvable), used by Boole in Ch. XVI–XXI before modern P(w) notation became universal.",
+      "example_latex": "\\operatorname{Prob.}\\, w = \\frac{A + cC}{A + B + C}",
+      "refs": ["Ch. XVI §4", "Ch. XVII §8"]
+    },
+    {
+      "id": "sym-lmn",
+      "symbol_latex": "\\lambda, \\; \\mu, \\; \\nu",
+      "name": "Undetermined Multipliers & Auxiliary Ratios (Lambda, Mu, Nu)",
+      "category": "Probability & Analysis",
+      "meaning": "Greek letters used heavily (μ appears 269 times, ν 96 times, λ 59 times) as undetermined algebraic multipliers, auxiliary ratios in solving systems of probability equations, and intermediate elimination parameters.",
+      "origin": "Greek letters λ, μ, ν became standard for undetermined multipliers after Joseph-Louis Lagrange's Mécanique Analytique (1788) and 19th-century European analysis.",
+      "example_latex": "\\frac{V_x}{p} = \\frac{V_y}{q} = \\mu",
+      "refs": ["Ch. XVII §10", "Ch. XX §5", "Ch. XXI §5"]
+    },
+    {
+      "id": "sym-theta",
+      "symbol_latex": "\\theta",
+      "name": "Theta (Auxiliary Angle / Parameter)",
+      "category": "Probability & Analysis",
+      "meaning": "Represents an angle or continuous parameter, notably in Boole's Chapter XX critique of Laplace's calculation on planetary orbital inclinations and continuous probability bounds.",
+      "origin": "Eighth letter of the Greek alphabet (θ), standard in trigonometry and astronomy since Euler and Laplace for angular inclination.",
+      "example_latex": "0 \\le \\theta \\le \\frac{\\pi}{2}",
+      "refs": ["Ch. XX §22"]
+    },
+    {
+      "id": "sym-eps",
+      "symbol_latex": "\\varepsilon",
+      "name": "Epsilon (Small Quantity / Perturbation)",
+      "category": "Probability & Analysis",
+      "meaning": "Denotes an arbitrarily small positive quantity used in limiting arguments, root-isolation proofs, and verifying unique roots of probability equations.",
+      "origin": "Fifth letter of the Greek alphabet (ε), popularized for arbitrarily small errors by Augustin-Louis Cauchy (Cours d'Analyse, 1821) from French 'erreur'.",
+      "example_latex": "0 < \\varepsilon \\ll 1",
+      "refs": ["Ch. XIX §5"]
+    },
+    {
+      "id": "sym-delta",
+      "symbol_latex": "\\Delta",
+      "name": "Delta (Difference / Discriminant Operator)",
+      "category": "Probability & Analysis",
+      "meaning": "Represents a finite difference or auxiliary composite determinant/expression in algebraic reductions and statistical-condition proofs.",
+      "origin": "Uppercase Greek letter Delta (Δ, initial of 'diaphora' / difference), introduced for finite differences by Leonhard Euler (Institutiones calculi differentialis, 1755).",
+      "example_latex": "\\Delta V = V(x+1) - V(x)",
+      "refs": ["Ch. XIX §6", "Ch. XX §14"]
+    },
+    {
+      "id": "sym-sigma",
+      "symbol_latex": "\\sum, \\; \\Sigma",
+      "name": "Sigma (Summation Operator)",
+      "category": "Probability & Analysis",
+      "meaning": "Compactly denotes the sum over a family of constituents, events, or terms (e.g. summing probabilities across all favorable cases in Ch. XVII–XXI; appears 67 times).",
+      "origin": "Uppercase Greek letter Sigma (Σ, corresponding to Latin S for 'summa'), introduced by Leonhard Euler in 1755.",
+      "example_latex": "\\sum_{i=1}^{n} c_i t_i = V",
+      "refs": ["Ch. XVII §7", "Ch. XXI §7"]
+    },
+    {
+      "id": "sym-int-inf",
+      "symbol_latex": "\\int, \\; \\infty",
+      "name": "Integral Sign & Infinity",
+      "category": "Probability & Analysis",
+      "meaning": "Used in Boole's analysis of continuous prior distributions (such as Laplace's rule of succession in Ch. XX) and limiting behavior as sample size or parameters grow without bound.",
+      "origin": "The integral sign ∫ was invented by Gottfried Wilhelm Leibniz (1675) as an elongated 'S' for Latin 'summa'. The lemniscate ∞ for infinity was introduced by English mathematician John Wallis (De sectionibus conicis, 1655).",
+      "example_latex": "\\int_0^1 x^n \\, dx = \\frac{1}{n+1}, \\quad n \\to \\infty",
+      "refs": ["Ch. XX §20", "Ch. XX §22"]
+    }
   ]
 }

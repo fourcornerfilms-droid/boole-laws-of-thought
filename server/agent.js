@@ -148,6 +148,12 @@ async function executeTool(db, pool, toolLog, name, args) {
       const hits = [
         ...res.concordance.filter((c) => c.term.toLowerCase().includes(term) || c.definition.toLowerCase().includes(term))
           .map((c) => `CONCEPT: ${c.term} (${c.symbol}) — ${c.definition} [Refs: ${c.refs.join(', ')}]`),
+        ...(res.symbol_dictionary || []).filter((s) =>
+          s.name.toLowerCase().includes(term) ||
+          s.meaning.toLowerCase().includes(term) ||
+          s.origin.toLowerCase().includes(term) ||
+          s.symbol_latex.toLowerCase().includes(term)
+        ).map((s) => `SYMBOL: ${s.name} ($${s.symbol_latex}$) — Meaning: ${s.meaning} Origin: ${s.origin} [Refs: ${s.refs.join(', ')}]`),
         ...res.theorems.filter((t) => t.title.toLowerCase().includes(term) || t.meaning.toLowerCase().includes(term))
           .map((t) => `THEOREM: ${t.title} ($${t.formula}$) — ${t.meaning} [Ref: ${t.ref}]`),
       ];

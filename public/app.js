@@ -552,6 +552,7 @@ function renderResourcesView() {
     </div>
     <div class="subtabs">
       <button type="button" class="subtab-btn ${sub === 'concordance' ? 'active' : ''}" data-subtab="concordance">Concordance & Lexicon</button>
+      <button type="button" class="subtab-btn ${sub === 'symbols' ? 'active' : ''}" data-subtab="symbols">Symbol Dictionary</button>
       <button type="button" class="subtab-btn ${sub === 'theorems' ? 'active' : ''}" data-subtab="theorems">Formula & Theorem Sheet</button>
       <button type="button" class="subtab-btn ${sub === 'lab' ? 'active' : ''}" data-subtab="lab">Boolean Algebra Lab</button>
       <button type="button" class="subtab-btn ${sub === 'history' ? 'active' : ''}" data-subtab="history">Timeline & Scholarship</button>
@@ -559,6 +560,7 @@ function renderResourcesView() {
     </div>
     <div id="resource-content">
       ${sub === 'concordance' ? renderConcordanceSubtab() : ''}
+      ${sub === 'symbols' ? renderSymbolsSubtab() : ''}
       ${sub === 'theorems' ? renderTheoremsSubtab() : ''}
       ${sub === 'lab' ? renderBooleanLabSubtab() : ''}
       ${sub === 'history' ? renderHistorySubtab() : ''}
@@ -589,6 +591,58 @@ function renderConcordanceSubtab() {
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:4px;">
             ${c.refs.map((r) => `<button type="button" class="cite-chip" data-cite="${esc(r)}">${esc(r)}</button>`).join('')}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderSymbolsSubtab() {
+  const all = app.resources.symbol_dictionary || [];
+  const cat = app._symCategory || 'All';
+  const q = (app._symFilter || '').toLowerCase();
+  const categories = ['All', 'Class & Logic', 'Operators & Relations', 'Functions & Canons', 'Probability & Analysis'];
+  const items = all.filter((s) => {
+    const catOk = cat === 'All' || s.category === cat;
+    const qOk = !q ||
+      s.name.toLowerCase().includes(q) ||
+      s.meaning.toLowerCase().includes(q) ||
+      s.origin.toLowerCase().includes(q) ||
+      s.symbol_latex.toLowerCase().includes(q) ||
+      s.category.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+
+  return `
+    <div class="card" style="padding:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0 0 2px;font-size:16px;">Mathematical Symbol Dictionary (${all.length} Symbols)</h3>
+          <p style="margin:0;font-size:13px;color:var(--muted);">Every mathematical and logical symbol used in <em>The Laws of Thought</em> (1854), with its meaning in Boole's system, historical origin, and book citations.</p>
+        </div>
+      </div>
+      <input type="text" class="input" id="sym-filter" placeholder="Search symbols, names, meanings, or historical origins (e.g. Descartes, 0/0, sigma, bar, Euler)…" value="${esc(app._symFilter || '')}" style="width:100%;margin-bottom:10px;">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        ${categories.map((c) => `<button type="button" class="btn ${cat === c ? 'btn-primary' : 'btn-secondary'} btn-sm" data-sym-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+      </div>
+    </div>
+
+    <div class="grid-2">
+      ${items.map((s) => `
+        <div class="card" style="margin:0;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="badge badge-blue">${esc(s.category)}</span>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:16px;">${esc(s.name)}</h3>
+            <div class="formula-display">$$${s.symbol_latex}$$</div>
+            <p style="margin:0 0 8px;font-size:13.5px;color:var(--ink-secondary);"><strong>Meaning in Boole:</strong> ${esc(s.meaning)}</p>
+            <p style="margin:0 0 10px;font-size:13px;color:var(--muted);"><strong>Historical Origin:</strong> ${esc(s.origin)}</p>
+            ${s.example_latex ? `<div style="background:var(--card-subtle);padding:8px 10px;border-radius:8px;margin-bottom:10px;font-size:13px;"><strong>Example:</strong> $${s.example_latex}$</div>` : ''}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;">
+            ${s.refs.map((r) => `<button type="button" class="cite-chip" data-cite="${esc(r)}">📖 ${esc(r)}</button>`).join('')}
           </div>
         </div>
       `).join('')}
@@ -1135,6 +1189,22 @@ function wireViewEvents(view) {
       if (nf) { nf.focus(); nf.setSelectionRange(pos, pos); }
     };
   }
+  const sf = document.getElementById('sym-filter');
+  if (sf) {
+    sf.oninput = (e) => {
+      app._symFilter = e.target.value;
+      const pos = e.target.selectionStart;
+      render();
+      const nf = document.getElementById('sym-filter');
+      if (nf) { nf.focus(); nf.setSelectionRange(pos, pos); }
+    };
+  }
+  view.querySelectorAll('[data-sym-cat]').forEach((b) => {
+    b.onclick = () => {
+      app._symCategory = b.dataset.symCat;
+      render();
+    };
+  });
 
   // Boolean Lab
   const labForm = document.getElementById('lab-form');
